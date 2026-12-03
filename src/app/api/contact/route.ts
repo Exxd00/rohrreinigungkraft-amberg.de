@@ -12,7 +12,6 @@ import {
 import { type NextRequest, NextResponse } from "next/server";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const IMGBB_API_KEY = process.env.IMGBB_API_KEY;
 const FROM_EMAIL = process.env.FROM_EMAIL || "info@rohrreinigung-kraft.de";
 const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || FROM_EMAIL;
 const RESEND_FROM_EMAIL = `Rohrreinigung Kraft <${FROM_EMAIL}>`;
@@ -24,7 +23,7 @@ interface ContactFormData {
   city: string;
   service: string;
   message: string;
-  images?: string[]; // base64 images
+  images?: unknown; // Older form versions may still send this field.
   // Tracking data
   gclid?: string | null;
   gbraid?: string | null;
@@ -40,92 +39,6 @@ interface ContactFormData {
   requestType?: "contact" | "callback";
 }
 
-interface ImageUploadResult {
-  uploadedUrls: string[];
-  failedCount: number;
-  totalProvided: number;
-  errors: string[];
-}
-
-async function uploadImageToImgBB(
-  base64Image: string,
-  index: number,
-): Promise<{ url: string | null; error: string | null }> {
-  if (!IMGBB_API_KEY) {
-    const error = `[Image ${index + 1}] IMGBB_API_KEY is not configured`;
-    console.error(error);
-    return { url: null, error };
-  }
-
-  try {
-    // Remove data URL prefix if present
-    const base64Data = base64Image.replace(/^data:image\/\w+;base64,/, "");
-
-    const sizeKB = Math.round((base64Data.length * 0.75) / 1024);
-    console.log(
-      `[Image ${index + 1}] Uploading to ImgBB... (size: ~${sizeKB}KB)`,
-    );
-
-    // Use URLSearchParams for more reliable upload
-    const params = new URLSearchParams();
-    params.append("key", IMGBB_API_KEY);
-    params.append("image", base64Data);
-
-    const response = await fetch("https://api.imgbb.com/1/upload", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: params.toString(),
-    });
-
-    const data = await response.json();
-
-    if (data.success && data.data?.url) {
-      console.log(`[Image ${index + 1}] Upload successful: ${data.data.url}`);
-      return { url: data.data.url, error: null };
-    }
-
-    const error = `[Image ${index + 1}] ImgBB error: ${JSON.stringify(data.error || data)}`;
-    console.error(error);
-    return { url: null, error };
-  } catch (error) {
-    const errorMsg = `[Image ${index + 1}] Upload error: ${error instanceof Error ? error.message : String(error)}`;
-    console.error(errorMsg);
-    return { url: null, error: errorMsg };
-  }
-}
-
-async function uploadAllImages(images: string[]): Promise<ImageUploadResult> {
-  const result: ImageUploadResult = {
-    uploadedUrls: [],
-    failedCount: 0,
-    totalProvided: images.length,
-    errors: [],
-  };
-
-  console.log(`[Images] Starting upload of ${images.length} image(s)...`);
-
-  for (let i = 0; i < images.length; i++) {
-    const { url, error } = await uploadImageToImgBB(images[i], i);
-    if (url) {
-      result.uploadedUrls.push(url);
-    } else {
-      result.failedCount++;
-      if (error) result.errors.push(error);
-    }
-  }
-
-  console.log(
-    `[Images] Upload complete: ${result.uploadedUrls.length}/${result.totalProvided} successful`,
-  );
-  if (result.errors.length > 0) {
-    console.log(`[Images] Errors: ${result.errors.join(", ")}`);
-  }
-
-  return result;
-}
-
 function formatDate(): string {
   return new Date().toLocaleString("de-DE", {
     weekday: "long",
@@ -139,24 +52,11 @@ function formatDate(): string {
 
 async function sendEmailViaResend(
   formData: ContactFormData,
-  imageResult: ImageUploadResult,
 ): Promise<boolean> {
   if (!RESEND_API_KEY) {
     console.error("RESEND_API_KEY not configured");
     return false;
   }
-
-  console.log("=== EMAIL CONFIG ===");
-  console.log("FROM:", RESEND_FROM_EMAIL);
-  console.log("TO:", RECIPIENT_EMAIL);
-  console.log(
-    "Images:",
-    imageResult.uploadedUrls.length,
-    "uploaded,",
-    imageResult.failedCount,
-    "failed",
-  );
-  console.log("====================");
 
   const emailHtml = `
 <!DOCTYPE html>
@@ -252,20 +152,6 @@ async function sendEmailViaResend(
                   : ""
               }
 
-              <!-- Images -->
-              ${
-                imageResult.uploadedUrls.length > 0
-                  ? `
-              <div style="background-color: #f8fafc; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
-                <span style="color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 10px;">📷 ${imageResult.uploadedUrls.length} Bild${imageResult.uploadedUrls.length > 1 ? "er" : ""}</span>
-                <div>
-                  ${imageResult.uploadedUrls.map((url, i) => `<a href="${url}" target="_blank" style="display: inline-block; margin: 3px;"><img src="${url}" alt="Bild ${i + 1}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; border: 2px solid #e2e8f0;" /></a>`).join("")}
-                </div>
-              </div>
-              `
-                  : ""
-              }
-
               <!-- Action Button -->
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
@@ -281,7 +167,7 @@ async function sendEmailViaResend(
           <!-- Footer -->
           <tr>
             <td style="background-color: #f1f5f9; padding: 12px; text-align: center;">
-              <span style="color: #94a3b8; font-size: 10px;">rohrreinigung-kraft.de</span>
+              <span style="color: #94a3b8; font-size: 10px;">rohrreinigungkraft-amberg.de</span>
             </td>
           </tr>
 
@@ -325,7 +211,6 @@ async function sendEmailViaResend(
 
 async function sendToGoogleSheets(
   formData: ContactFormData,
-  imageCount: number,
 ): Promise<SheetsReceipt> {
   // Build source info based on tracking data
   let sourceInfo = "Website";
@@ -361,7 +246,7 @@ async function sendToGoogleSheets(
     city: formData.city,
     service: formData.service,
     message: formData.message || "",
-    images: imageCount,
+    images: 0,
     source: sourceInfo,
     referrer: formData.referrer || "direct",
     gclid: formData.gclid || null,
@@ -394,6 +279,17 @@ export async function POST(request: NextRequest) {
     // Quietly accept bot submissions caught by the hidden honeypot field.
     if (formData.website?.trim()) {
       return NextResponse.json({ success: true });
+    }
+
+    // Legacy clients may send an empty array. Reject attachments before delivery.
+    if (
+      formData.images != null &&
+      (!Array.isArray(formData.images) || formData.images.length > 0)
+    ) {
+      return NextResponse.json(
+        { error: "Bitte senden Sie Ihre Anfrage ohne Bildanhänge." },
+        { status: 400 },
+      );
     }
 
     // Validate required fields
@@ -447,28 +343,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Upload images to ImgBB if provided
-    let imageResult: ImageUploadResult = {
-      uploadedUrls: [],
-      failedCount: 0,
-      totalProvided: 0,
-      errors: [],
-    };
-
-    if (formData.images && formData.images.length > 0) {
-      console.log(`[Contact Form] ${formData.images.length} image(s) provided`);
-      imageResult = await uploadAllImages(formData.images);
-    }
-
     // Google Sheets is the source of truth. Do not report success until the
     // webhook confirms the exact sheet, row, eventId and dedupe state.
-    const sheetsReceipt = await sendToGoogleSheets(
-      formData,
-      imageResult.uploadedUrls.length,
-    );
+    const sheetsReceipt = await sendToGoogleSheets(formData);
 
     // Send email only after the lead is durably recorded in Google Sheets.
-    const emailSent = await sendEmailViaResend(formData, imageResult);
+    const emailSent = await sendEmailViaResend(formData);
 
     if (!emailSent) {
       return NextResponse.json(
@@ -487,9 +367,9 @@ export async function POST(request: NextRequest) {
       emailSent,
       sheetsSent: true,
       ...sheetsReceipt,
-      imagesUploaded: imageResult.uploadedUrls.length,
-      imagesFailed: imageResult.failedCount,
-      imageErrors: imageResult.errors,
+      imagesUploaded: 0,
+      imagesFailed: 0,
+      imageErrors: [],
       // Return tracking info for debugging
       trackingInfo: {
         hasGclid: !!formData.gclid,

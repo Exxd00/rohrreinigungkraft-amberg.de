@@ -1,11 +1,12 @@
 {
-  "name": "Rohrreinigung Kraft",
-  "short_name": "RK Kraft",
-  "description": "Professionelle Rohrreinigung & Kanalreinigung in Amberg",
+  "name": "Rohrreinigung Kraft für die Region Amberg",
+  "short_name": "Kraft Amberg",
+  "lang": "de",
+  "description": "Rohr- und Kanalreinigung im Einsatzgebiet Amberg und Umgebung",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#22c55e",
+  "theme_color": "#3AB0FF",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

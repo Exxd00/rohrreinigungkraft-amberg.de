@@ -66,7 +66,7 @@ export default function ThankYouPage() {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white text-sm">
-                      Rückruf in wenigen Minuten
+                      Rückmeldung zu Ihrer Anfrage
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       Unser Team meldet sich schnellstmöglich bei Ihnen
@@ -81,7 +81,7 @@ export default function ThankYouPage() {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white text-sm">
-                      Kostenlose Beratung
+                      Anliegen besprechen
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       Wir besprechen Ihr Problem und die beste Lösung
@@ -96,11 +96,10 @@ export default function ThankYouPage() {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white text-sm">
-                      Schnelle Hilfe vor Ort
+                      Termin vereinbaren
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Anfahrtszeit ehrlich am Telefon – faire Abrechnung nach
-                      Aufwand
+                      Vor der Buchung besprechen wir Anfahrt und voraussichtliche Kosten.
                     </p>
                   </div>
                 </div>
@@ -118,7 +117,7 @@ export default function ThankYouPage() {
                     Dringender Notfall?
                   </p>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                    Rufen Sie uns direkt an für sofortige Hilfe
+                    Rufen Sie die Servicenummer für Amberg an, um die Verfügbarkeit zu klären.
                   </p>
                   <a
                     href={`tel:${company.contact.phone}`}
@@ -161,7 +160,7 @@ export default function ThankYouPage() {
 
         {/* Footer */}
         <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
-          {company.name} &middot; 24/7 Notdienst in der Amberg-Region
+          {company.name} &middot; Notdienst für die Region Amberg
         </p>
       </div>
     </main>

@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "@/components/home/ContactForm";
 import { company } from "@/data/company";
 
+const title = "Kontakt und Servicenummer für Amberg | Rohrreinigung Kraft";
+const description = `Rohrreinigung in der Region Amberg anfragen oder einen angekündigten Einsatz prüfen. Unsere Servicenummer lautet ${company.contact.phoneDisplay}.`;
 export const metadata: Metadata = {
-  title: "Kontakt | Rohrreinigung Kraft - 24/7 Notdienst",
-  description: `Kontaktieren Sie Rohrreinigung Kraft für professionelle Rohrreinigung in Amberg. 24/7 Notdienst: ${company.contact.phoneDisplay}`,
+  title,
+  description,
+  openGraph: { title, description, url: "/kontakt" },
   alternates: {
     canonical: "/kontakt",
   },
@@ -18,12 +22,17 @@ export default function KontaktPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-              <span className="text-gradient">Kontakt</span>
+              <span className="text-gradient">Kontakt für die Region Amberg</span>
             </h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
-              Haben Sie Fragen oder benötigen Sie schnelle Hilfe? Kontaktieren
-              Sie uns - wir sind 24/7 für Sie da!
+            <p id="servicenummer" className="scroll-mt-24 text-lg text-gray-600 dark:text-gray-300">
+              Unsere Servicenummer für Amberg, Kümmersbruck und Sulzbach-Rosenberg
+              lautet <strong>{company.contact.phoneDisplay}</strong>. Unter dieser Nummer
+              können Sie auch einen angekündigten Besuch oder eine Rechnung prüfen lassen.
             </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <Link className="underline" href="/faq#termin-pruefen">Termin prüfen</Link>
+              <Link className="underline" href="/faq#rechnung-pruefen">Rechnung prüfen</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -31,24 +40,9 @@ export default function KontaktPage() {
       {/* Contact Form Component */}
       <ContactForm />
 
-      {/* Map Placeholder */}
-      <section className="py-16 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              Unser Einsatzgebiet
-            </h2>
-            <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl h-80 flex items-center justify-center">
-              <div className="text-center">
-                <p className="text-gray-500 dark:text-gray-400 mb-2">
-                  Amberg & Umgebung
-                </p>
-                <p className="text-sm text-gray-400">Bayern - Oberpfalz</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <p className="px-4 pb-12 text-center">
+        <Link className="underline" href="/staedte">Orte im Einsatzgebiet ansehen</Link>
+      </p>
     </>
   );
 }

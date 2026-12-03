@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { company } from "@/data/company";
 import AnimatedLogo from "./AnimatedLogo";
 import ThemeToggle from "./ThemeToggle";
@@ -18,7 +18,7 @@ const navigation = [
       { name: "Rohrreinigung", href: "/service/rohrreinigung" },
       { name: "Kanalreinigung", href: "/service/kanalreinigung" },
       { name: "Abflussreinigung", href: "/service/abflussreinigung" },
-      { name: "Notdienst 24/7", href: "/service/rohrreinigung-notdienst" },
+      { name: "Notdienst", href: "/service/rohrreinigung-notdienst" },
       { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
     ],
   },
@@ -165,12 +165,14 @@ export default function Header() {
                   <Button
                     variant="ghost"
                     size="icon"
+                    aria-label="Menü öffnen"
                     className={`lg:hidden ${!isScrolled && hasDarkHero ? "text-white hover:bg-white/10" : ""}`}
                   >
                     <Menu className="w-6 h-6" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[300px] p-0">
+                <SheetContent side="right" className="w-[300px] p-0" aria-describedby={undefined}>
+                  <SheetTitle className="sr-only">Hauptmenü</SheetTitle>
                   <div className="flex flex-col h-full">
                     {/* Mobile Header */}
                     <div className="flex items-center justify-between p-4 border-b">
@@ -225,7 +227,7 @@ export default function Header() {
                         Jetzt anrufen
                       </Button>
                       <p className="text-center text-sm text-gray-500 mt-2">
-                        24/7 Notdienst verfügbar
+                        Notdienst für die Region Amberg
                       </p>
                     </div>
                   </div>

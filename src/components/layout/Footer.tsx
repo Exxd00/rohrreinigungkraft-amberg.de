@@ -9,7 +9,6 @@ import {
   Clock,
   ChevronRight,
   Shield,
-  FileText,
   Scale,
   Cookie,
 } from "lucide-react";
@@ -23,7 +22,7 @@ const footerLinks = {
     { name: "Rohrreinigung", href: "/service/rohrreinigung" },
     { name: "Kanalreinigung", href: "/service/kanalreinigung" },
     { name: "Abflussreinigung", href: "/service/abflussreinigung" },
-    { name: "Notdienst 24/7", href: "/service/rohrreinigung-notdienst" },
+    { name: "Notdienst", href: "/service/rohrreinigung-notdienst" },
     { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
   ],
   info: [
@@ -78,9 +77,9 @@ export default function Footer() {
                   Für Amberg & Umgebung
                 </h3>
                 <p className="mt-3 leading-7 text-gray-300">
-                  24/7 erreichbar. Je nach Verkehr und Einsatzlage sind wir in
-                  der Region meist innerhalb von 20–40 Minuten bei Ihnen. Die
-                  konkrete Ankunftszeit nennen wir Ihnen am Telefon.
+                  Nennen Sie uns Ihren Ort und die betroffenen Abflüsse. Am
+                  Telefon besprechen wir den möglichen Termin und die
+                  Anfahrtsbedingungen, bevor Sie einen Einsatz buchen.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2 text-sm">
                   {company.priorityCities.map((city) => (
@@ -107,7 +106,7 @@ export default function Footer() {
                   <div>
                     <p className="font-semibold text-white">Amberg & Region</p>
                     <p className="text-gray-400 text-sm">
-                      Meist 20–40 Min Anfahrt
+                      Einsatzgebiet in der Oberpfalz
                     </p>
                   </div>
                 </div>
@@ -124,7 +123,7 @@ export default function Footer() {
                     <p className="font-semibold text-white group-hover:text-emerald-400 transition-colors">
                       {company.contact.phoneDisplay}
                     </p>
-                    <p className="text-gray-400 text-sm">Kostenlose Beratung</p>
+                    <p className="text-gray-400 text-sm">Servicenummer für die Region Amberg</p>
                   </div>
                 </button>
 
@@ -160,15 +159,8 @@ export default function Footer() {
                 </div>
               </Link>
               <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                Ihr Rohrreinigungspartner für Amberg und die Oberpfalz. Schnell,
-                fair und zuverlässig seit über 10 Jahren.
+                Rohr- und Kanalreinigung für Haushalte und Gewerbe in der Region Amberg.
               </p>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-emerald-400 font-medium">
-                  Jetzt erreichbar
-                </span>
-              </div>
             </div>
 
             {/* Services */}
@@ -250,8 +242,7 @@ export default function Footer() {
               {/* Legal Info */}
               <div className="mt-4 pt-4 border-t border-gray-800 space-y-2">
                 <p className="text-xs text-gray-500">
-                  <span className="text-gray-400">Registergericht:</span>{" "}
-                  {company.legal.registergericht}
+                  Inhaber: {company.legal.inhaber}
                 </p>
                 <p className="text-xs text-gray-500">
                   <span className="text-gray-400">USt-IdNr.:</span>{" "}
@@ -259,19 +250,6 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Trust badges */}
-              <div className="mt-4 pt-4 border-t border-gray-800">
-                <div className="flex flex-wrap gap-2">
-                  <div className="px-2 py-1 bg-gray-800 rounded text-xs text-gray-400 flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-emerald-500" />
-                    SSL gesichert
-                  </div>
-                  <div className="px-2 py-1 bg-gray-800 rounded text-xs text-gray-400 flex items-center gap-1">
-                    <FileText className="w-3 h-3 text-primary" />
-                    DSGVO konform
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -283,22 +261,6 @@ export default function Footer() {
               <p className="text-sm text-gray-500 text-center md:text-left">
                 © {currentYear} {company.name}. Alle Rechte vorbehalten.
               </p>
-              <div className="flex items-center gap-6">
-                <a
-                  href={company.socialLinks.gelbeSeiten}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-500 hover:text-primary transition-colors"
-                >
-                  Gelbe Seiten
-                </a>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-primary font-medium">
-                    24/7 Erreichbar
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

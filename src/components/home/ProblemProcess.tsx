@@ -134,7 +134,7 @@ export default function ProblemProcess() {
                 es kostet
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Kein Rätselraten. Keine Überraschungen. So läuft es bei uns.
+                Welche Arbeit nötig ist, hängt von der Ursache und dem Zugang zur Leitung ab.
               </p>
             </div>
 
@@ -155,7 +155,7 @@ export default function ProblemProcess() {
                   wann wir da sind.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Keine Verpflichtung
+                  → Einsatzadresse bereithalten
                 </p>
               </div>
 
@@ -171,8 +171,7 @@ export default function ProblemProcess() {
                   Diagnose
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Wir kommen, schauen uns alles an und erklären, was das Problem
-                  ist.
+                  Bei wiederkehrenden Störungen kann eine Kamera Engstellen sichtbar machen. Zweck und Kosten besprechen wir vor der Untersuchung.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
                   → Transparent vor Arbeitsbeginn.
@@ -211,8 +210,7 @@ export default function ProblemProcess() {
                   Entscheidung
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Sie sagen JA → Wir legen los. Sie sagen NEIN → Wir gehen.
-                  Keine Kosten.
+                  Sie entscheiden, welche Arbeiten Sie beauftragen. Auch die Bedingungen für die Anfahrt klären wir mit Ihnen.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
                   → Sie haben die Kontrolle.

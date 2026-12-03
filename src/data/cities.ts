@@ -29,7 +29,7 @@ const createCity = (
   population,
   description:
     description ||
-    `Professionelle Rohrreinigung und Kanalreinigung in ${name}. 24/7 Notdienst mit schneller Anfahrt.`,
+    `Professionelle Rohrreinigung und Kanalreinigung in ${name}. Termin und Anfahrt nach Absprache.`,
 });
 
 export const cities: City[] = [
@@ -40,7 +40,7 @@ export const cities: City[] = [
     "Oberpfalz",
     0,
     42000,
-    "Kreisfreie Stadt in der Oberpfalz und unser Hauptstandort für Rohrreinigung und Kanalreinigung.",
+    "Kreisfreie Stadt in der Oberpfalz.",
   ),
   createCity(
     "Kümmersbruck",
@@ -48,7 +48,7 @@ export const cities: City[] = [
     "Oberpfalz",
     4,
     8700,
-    "Direkte Nachbargemeinde von Amberg. Schnelle Anfahrt für alle Rohrreinigungsarbeiten.",
+    "Nachbargemeinde von Amberg.",
   ),
   createCity(
     "Ammerthal",
@@ -56,7 +56,7 @@ export const cities: City[] = [
     "Oberpfalz",
     7,
     3300,
-    "Gemeinde direkt vor den Toren Ambergs mit kurzer Anfahrtszeit.",
+    "Gemeinde im Landkreis Amberg-Sulzbach.",
   ),
 
   // === PRIORITY 2: NAHES UMLAND (10-30 km) ===
@@ -71,7 +71,7 @@ export const cities: City[] = [
     "Oberpfalz",
     14,
     18500,
-    "Zweitgrößte Stadt im Landkreis Amberg-Sulzbach. Schnelle Soforthilfe bei Verstopfungen.",
+    "Stadt im Landkreis Amberg-Sulzbach.",
   ),
   createCity("Freudenberg", "freudenberg", "Oberpfalz", 13, 3600),
   createCity("Edelsfeld", "edelsfeld", "Oberpfalz", 16, 1700),

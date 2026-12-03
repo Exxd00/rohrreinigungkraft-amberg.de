@@ -20,7 +20,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rohrreinigungkraft-amberg.de"),
+  metadataBase: new URL(company.seo.domain),
   title: company.seo.defaultTitle,
   description: company.seo.defaultDescription,
   keywords: company.seo.keywords.join(", "),
@@ -82,50 +82,29 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" href="/favicon.ico" />
         <meta name="theme-color" content="#3AB0FF" />
-        {/* Schema.org LocalBusiness Structured Data - Basic info only, detailed schema in page.tsx */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "@id": "https://rohrreinigungkraft-amberg.de/#organization",
-              name: "Rohrreinigung Kraft",
-              description:
-                "Professionelle Rohrreinigung & Kanalreinigung in der Region Amberg. 24/7 Notdienst.",
-              url: "https://rohrreinigungkraft-amberg.de",
-              logo: "https://rohrreinigungkraft-amberg.de/logo.png",
-              telephone: "+4917634674545",
-              email: "Info@Rohrreinigung-kraft.de",
+              "@type": "Organization",
+              "@id": `${company.seo.domain}/#organization`,
+              name: company.name,
+              legalName: company.legal.inhaber,
+              url: company.seo.domain,
+              logo: `${company.seo.domain}/logo.png`,
+              telephone: company.contact.phone,
+              email: company.contact.email,
+              areaServed: company.priorityCities,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Ehemannstr. 9",
-                addressLocality: "Nürnberg",
-                addressRegion: "Bayern",
-                postalCode: "90478",
+                streetAddress: company.address.street,
+                addressLocality: company.address.city,
+                addressRegion: company.address.region,
+                postalCode: company.address.zip,
                 addressCountry: "DE",
               },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: "49.4521",
-                longitude: "11.0767",
-              },
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday",
-                ],
-                opens: "00:00",
-                closes: "23:59",
-              },
-              taxID: "DE362340841",
-              legalName: "Rohrreinigung Kraft",
+              vatID: company.legal.ustIdNr,
             }),
           }}
         />

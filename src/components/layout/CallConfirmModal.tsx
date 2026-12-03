@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { company } from "@/data/company";
 import { getTrackingData } from "@/lib/gclid";
 import { trackCallIntent, trackCallbackSuccess } from "@/lib/tracking";
@@ -281,7 +282,8 @@ export default function CallConfirmModal({
               Jetzt direkt anrufen
             </a>
             <p className="mt-4 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
-              Ihre Nummer wird nur für diesen Rückruf verwendet.
+              Wie wir Ihre Rückrufanfrage bearbeiten, erfahren Sie in der{" "}
+              <Link className="underline" href="/datenschutz" onClick={onClose}>Datenschutzerklärung</Link>.
             </p>
           </>
         )}

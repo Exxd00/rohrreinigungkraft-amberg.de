@@ -1,341 +1,78 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { company } from "@/data/company";
-import {
-  Shield,
-  Lock,
-  Eye,
-  Server,
-  FileText,
-  Mail,
-  Scale,
-  Database,
-  UserCheck,
-  Cookie,
-  Phone,
-  Building2,
-} from "lucide-react";
+
+const title = "Datenschutz | Rohrreinigung Kraft Amberg";
+const description = "Wie Rohrreinigung Kraft Anfragen aus dem Raum Amberg bearbeitet, welche Dienste die Website nutzt und wie Sie Ihre Datenschutzrechte ausüben.";
 
 export const metadata: Metadata = {
-  title: "Datenschutz | Rohrreinigung Kraft",
-  description:
-    "Datenschutzerklärung von Rohrreinigung Kraft. Erfahren Sie, wie wir Ihre Daten schützen.",
-  alternates: {
-    canonical: "/datenschutz",
-  },
+  title,
+  description,
+  alternates: { canonical: "/datenschutz" },
+  openGraph: { title, description, url: "/datenschutz", type: "website", locale: "de_DE" },
 };
 
-interface PrivacySection {
-  id: string;
-  title: string;
-  icon: React.ReactNode;
-  iconBg: string;
-  content: React.ReactNode;
-}
-
 export default function DatenschutzPage() {
-  const sections: PrivacySection[] = [
-    {
-      id: "overview",
-      title: "Datenschutz auf einen Blick",
-      icon: <Eye className="w-5 h-5" />,
-      iconBg: "bg-primary/10 text-primary",
-      content: (
-        <div className="space-y-4">
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Die folgenden Hinweise geben einen einfachen Überblick darüber, was
-            mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website
-            besuchen.
-          </p>
-          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
-            <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">
-              Wer ist verantwortlich?
-            </h4>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              Die Datenverarbeitung auf dieser Website erfolgt durch den
-              Websitebetreiber. Kontaktdaten finden Sie im Impressum.
-            </p>
-          </div>
-          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
-            <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">
-              Wie erfassen wir Ihre Daten?
-            </h4>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              Ihre Daten werden erhoben, wenn Sie uns diese mitteilen (z.B.
-              Kontaktformular) oder automatisch durch technische Systeme beim
-              Websitebesuch.
-            </p>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "hosting",
-      title: "Hosting",
-      icon: <Server className="w-5 h-5" />,
-      iconBg: "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400",
-      content: (
-        <div className="space-y-3">
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Diese Website wird bei Vercel gehostet.
-          </p>
-          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              <strong className="text-gray-900 dark:text-white">
-                Vercel Inc.
-              </strong>
-              <br />
-              340 S Lemon Ave #4133
-              <br />
-              Walnut, CA 91789, USA
-            </p>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "responsible",
-      title: "Verantwortliche Stelle",
-      icon: <Building2 className="w-5 h-5" />,
-      iconBg:
-        "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400",
-      content: (
-        <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
-          <p className="text-gray-600 dark:text-gray-400 text-sm">
-            <strong className="text-gray-900 dark:text-white">
-              {company.name}
-            </strong>
-            <br />
-            Inhaber: {company.legal.inhaber}
-            <br />
-            {company.address.street}
-            <br />
-            {company.address.zip} {company.address.city}
-            <br />
-            {company.address.region}, {company.address.country}
-            <br />
-            <br />
-            <span className="inline-flex items-center gap-1">
-              <Phone className="w-3 h-3" /> {company.contact.phoneDisplay}
-            </span>
-            <br />
-            <span className="inline-flex items-center gap-1">
-              <Mail className="w-3 h-3" /> {company.contact.email}
-            </span>
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: "data-collection",
-      title: "Datenerfassung auf dieser Website",
-      icon: <Database className="w-5 h-5" />,
-      iconBg:
-        "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400",
-      content: (
-        <div className="space-y-4">
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">
-              Kontaktformular
-            </h4>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-              Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden
-              Ihre Angaben inklusive der Kontaktdaten zwecks Bearbeitung bei uns
-              gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung
-              weiter.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">
-              Anfrage per E-Mail oder Telefon
-            </h4>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-              Bei Kontakt per E-Mail oder Telefon wird Ihre Anfrage inklusive
-              aller personenbezogenen Daten zum Zwecke der Bearbeitung
-              gespeichert und verarbeitet.
-            </p>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "rights",
-      title: "Ihre Rechte",
-      icon: <UserCheck className="w-5 h-5" />,
-      iconBg:
-        "bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400",
-      content: (
-        <div className="space-y-3">
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Sie haben jederzeit folgende Rechte bezüglich Ihrer
-            personenbezogenen Daten:
-          </p>
-          <ul className="space-y-2">
-            {[
-              "Auskunft über Herkunft, Empfänger und Zweck Ihrer Daten",
-              "Berichtigung unrichtiger Daten",
-              "Löschung Ihrer Daten",
-              "Widerruf erteilter Einwilligungen",
-              "Einschränkung der Verarbeitung",
-              "Datenübertragbarkeit",
-            ].map((right, index) => (
-              <li
-                key={index}
-                className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                {right}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ),
-    },
-    {
-      id: "ssl",
-      title: "SSL/TLS-Verschlüsselung",
-      icon: <Lock className="w-5 h-5" />,
-      iconBg:
-        "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400",
-      content: (
-        <div className="space-y-3">
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw.
-            TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie
-            daran, dass die Adresszeile von „http://" auf „https://" wechselt.
-          </p>
-          <div className="inline-flex items-center gap-2 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border border-emerald-200 dark:border-emerald-800">
-            <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
-              Diese Website ist SSL-verschlüsselt
-            </span>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "analytics",
-      title: "Analyse-Tools und Tracking",
-      icon: <Cookie className="w-5 h-5" />,
-      iconBg:
-        "bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400",
-      content: (
-        <div className="space-y-3">
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Diese Website verwendet Google Analytics 4 und Google Ads zur
-            Reichweitenmessung und zur Messung erfolgreicher Anfragen. Die
-            Google-Tags werden erst geladen, wenn Sie im Einwilligungsbanner
-            zustimmen. Erst dann speichern wir auch GCLID- oder UTM-Daten und
-            übermitteln optionale Klickereignisse.
-          </p>
-          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-            Bei Ablehnung werden die Google-Tags nicht geladen. Lokal
-            gespeicherte GCLID-/UTM-Daten und für diese Website erreichbare
-            Google-Analyse-Cookies werden gelöscht. Ihre Auswahl wird lokal im
-            Browser gespeichert. Über „Cookie-Einstellungen“ im Footer können
-            Sie Ihre Auswahl jederzeit ändern oder eine erteilte Einwilligung
-            widerrufen.
-          </p>
-        </div>
-      ),
-    },
-  ];
-
   return (
-    <section className="pt-28 pb-16 bg-gradient-to-b from-slate-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">
-              <Shield className="w-4 h-4" />
-              DSGVO-konform
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Datenschutzerklärung
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-              Informationen zum Schutz Ihrer personenbezogenen Daten
-            </p>
-          </div>
-
-          {/* Trust Badges */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-sm border border-gray-100 dark:border-gray-700">
-              <Lock className="w-4 h-4 text-emerald-500" />
-              <span className="text-sm text-gray-700 dark:text-gray-300">
-                SSL-gesichert
-              </span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-sm border border-gray-100 dark:border-gray-700">
-              <Shield className="w-4 h-4 text-primary" />
-              <span className="text-sm text-gray-700 dark:text-gray-300">
-                DSGVO-konform
-              </span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-sm border border-gray-100 dark:border-gray-700">
-              <FileText className="w-4 h-4 text-amber-500" />
-              <span className="text-sm text-gray-700 dark:text-gray-300">
-                Transparent
-              </span>
-            </div>
-          </div>
-
-          {/* Sections */}
-          <div className="space-y-6">
-            {sections.map((section, index) => (
-              <div
-                key={section.id}
-                className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden"
-              >
-                <div className="p-6 md:p-8">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`w-10 h-10 rounded-lg ${section.iconBg} flex items-center justify-center flex-shrink-0`}
-                    >
-                      {section.icon}
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                        <span className="text-xs font-normal text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded">
-                          §{index + 1}
-                        </span>
-                        {section.title}
-                      </h2>
-                      {section.content}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Last Updated */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Stand: April 2026
-            </p>
-          </div>
-
-          {/* Related Links */}
-          <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <Link
-              href="/impressum"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary transition-colors text-sm font-medium shadow-sm"
-            >
-              <Scale className="w-4 h-4" />
-              Impressum
-            </Link>
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary/90 transition-colors text-sm font-medium shadow-sm"
-            >
-              <Mail className="w-4 h-4" />
-              Kontakt aufnehmen
-            </Link>
-          </div>
-        </div>
+    <article className="min-h-screen bg-slate-50 px-4 pb-16 pt-28 text-slate-800 dark:bg-gray-900 dark:text-slate-200">
+      <div className="mx-auto max-w-3xl space-y-8 rounded-2xl bg-white p-6 leading-relaxed shadow-sm dark:bg-gray-800 md:p-10 [&_a]:font-medium [&_a]:underline [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_section_p+p]:mt-3">
+        <header>
+          <h1 className="mb-2 text-3xl font-bold md:text-4xl">Datenschutzerklärung</h1>
+          <p>Stand 4. Dezember 2026</p>
+        </header>
+        <section>
+          <h2>Wer für Ihre Daten verantwortlich ist</h2>
+          <address className="not-italic">
+            {company.legal.inhaber}, {company.name}<br />
+            {company.address.street}, {company.address.zip} {company.address.city}<br />
+            Telefon für das Einsatzgebiet Amberg {company.contact.phoneDisplay}<br />
+            <a className="break-all" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>
+          </address>
+        </section>
+        <section>
+          <h2>Aufruf der Website</h2>
+          <p>Unser Hostinganbieter Vercel Inc. verarbeitet die technischen Daten, die Ihr Browser bei einem Aufruf übermittelt. Dazu gehören die IP-Adresse, der Zeitpunkt, die angeforderte Seite sowie Angaben zu Browser und Betriebssystem. Diese Daten dienen der Auslieferung, Fehlerdiagnose und Sicherheit der Website. Dafür besteht ein berechtigtes Interesse nach Art. 6 Abs. 1 Buchst. f DSGVO.</p>
+        </section>
+        <section>
+          <h2>Kontakt und Rückruf</h2>
+          <p>Bei einer Anfrage per Formular, E-Mail oder Telefon verwenden wir Ihre Angaben, um Ihnen zu antworten, einen Termin zu vereinbaren oder den Auftrag auszuführen. Das Kontaktformular benötigt Name, Telefonnummer, Einsatzort und gewünschte Leistung. Sie können eine Beschreibung des Problems ergänzen. Für den Rückruf genügt Ihre Telefonnummer.</p>
+          <p>Formular- und Rückrufanfragen werden mit Zeitstempel und Vorgangskennung in Google Sheets über Google Apps Script erfasst. Resend (Plus Five Five, Inc.) stellt die Benachrichtigung mit Ihren Angaben an unser betriebliches Postfach zu. Diese Verarbeitung erfolgt auch, wenn Sie die optionale Messung ablehnen.</p>
+          <p>Bei einer Anfrage zu einem Auftrag ist Art. 6 Abs. 1 Buchst. b DSGVO die Grundlage. Bei sonstigen Anliegen oder einem Kontakt im Namen eines Unternehmens liegt unser berechtigtes Interesse in der Bearbeitung Ihrer Nachricht nach Art. 6 Abs. 1 Buchst. f DSGVO. Wir benötigen die Angaben, solange wir Ihre Anfrage bearbeiten oder Ansprüche klären müssen. Für aufbewahrungspflichtige Geschäftsunterlagen gelten die gesetzlichen Fristen nach Art. 6 Abs. 1 Buchst. c DSGVO.</p>
+        </section>
+        <section>
+          <h2>Einstellungen auf Ihrem Gerät</h2>
+          <p>Der Browser merkt sich die Anzeigeeinstellung für den Hell- oder Dunkelmodus. Ihre Datenschutzentscheidung wird im lokalen Browserspeicher und in einem Cookie mit einem Jahr Laufzeit gespeichert. Nach erfolgreicher Formularanfrage erlaubt ein fünf Minuten gültiges Cookie den Aufruf der Bestätigungsseite. Die unbedingt erforderlichen Speicherzugriffe für die gewünschten Funktionen beruhen auf § 25 Abs. 2 Nr. 2 TDDDG.</p>
+        </section>
+        <section>
+          <h2>Optionale Reichweiten- und Werbemessung</h2>
+          <p>Mit Ihrer Zustimmung laden wir den Google-Tag für Google Analytics 4. Wir messen Seitenaufrufe, Klicks auf Telefonnummern und erfolgreiche Formular- oder Rückrufanfragen. Für die Zuordnung zu einer Anzeige können Klickkennungen von Google Ads und Kampagnenparameter, Einstiegsseite und Verweisquelle gespeichert und mit dem Vorgang in Google Sheets erfasst werden. Ein Telefonklick zeigt, dass die Rufnummer ausgewählt wurde. Ob ein Gespräch zustande kam, geht daraus nicht hervor.</p>
+          <p>Google erhält unter anderem technische Geräte- und Browserdaten, die IP-Adresse, Seitenadressen, Ereignisse und Online-Kennungen. Die Einwilligung umfasst Analyse- und Werbespeicherung sowie die Verwendung von Daten für Werbezwecke und personalisierte Werbung durch Google. Rechtsgrundlagen sind Art. 6 Abs. 1 Buchst. a DSGVO und § 25 Abs. 1 TDDDG.</p>
+          <p>Sie können Ihre Wahl über die Datenschutz-Einstellungen am Seitenende jederzeit mit Wirkung für die Zukunft ändern. Beim Ablehnen werden die von dieser Website erreichbaren Mess-Cookies von Google und die lokal gespeicherten Zuordnungsdaten entfernt.</p>
+        </section>
+        <section>
+          <h2>Videos von YouTube</h2>
+          <p>Einige Aufnahmen werden von YouTube bereitgestellt. Erst wenn Sie den jeweiligen Player ausdrücklich laden, verbindet sich Ihr Browser mit YouTube. Dabei werden unter anderem die IP-Adresse, Angaben zum Browser und das gewählte Video an Google übermittelt. Ist Ihr Browser bei Google angemeldet, kann Google die Wiedergabe Ihrem Konto zuordnen. Grundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO und für optionale Zugriffe auf Ihr Gerät § 25 Abs. 1 TDDDG. Beim erneuten Öffnen der Seite können Sie erneut entscheiden, ob Sie den Player laden.</p>
+        </section>
+        <section>
+          <h2>Dienstleister und Übermittlungen in Drittländer</h2>
+          <p>Bei der Nutzung von Vercel, Resend und Google-Diensten können Daten auch in den USA verarbeitet werden. Für Übermittlungen dorthin kommen je nach Empfänger der Angemessenheitsbeschluss für zertifizierte Teilnehmer am EU-US Data Privacy Framework oder die EU-Standardvertragsklauseln zum Einsatz. Weitere Auskünfte zu den für Ihre Daten geltenden Garantien erhalten Sie unter der oben genannten E-Mail-Adresse.</p>
+          <ul className="list-disc space-y-1 pl-6">
+            <li><a href="https://vercel.com/legal/dpa">Vercel – Bedingungen zur Datenverarbeitung</a></li>
+            <li><a href="https://resend.com/legal/dpa">Resend – Bedingungen zur Datenverarbeitung</a></li>
+            <li><a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a></li>
+            <li><a href="https://policies.google.com/privacy/frameworks?hl=de">Google – Schutz bei internationalen Datenübermittlungen</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Ihre Rechte</h2>
+          <p>Sie können Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen, soweit die gesetzlichen Voraussetzungen vorliegen. Einer Verarbeitung auf Grundlage berechtigter Interessen können Sie aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Eine erteilte Einwilligung können Sie jederzeit für die Zukunft widerrufen.</p>
+          <p>Wenden Sie sich dafür an die oben genannte Kontaktadresse. Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim <a href="https://www.lda.bayern.de/de/beschwerde.html">Bayerischen Landesamt für Datenschutzaufsicht</a>.</p>
+        </section>
+        <nav className="flex flex-wrap gap-6 border-t pt-5" aria-label="Weitere Informationen">
+          <Link href="/impressum">Impressum</Link>
+          <Link href="/kontakt">Kontakt aufnehmen</Link>
+        </nav>
       </div>
-    </section>
+    </article>
   );
 }

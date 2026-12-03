@@ -6,11 +6,9 @@ import { Phone, MessageCircle, Shield, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
-import { useAvailableTechnicians } from "@/lib/useAvailableTechnicians";
 
 export default function CTASection() {
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
-  const availableTechnicians = useAvailableTechnicians();
 
   return (
     <>
@@ -33,16 +31,6 @@ export default function CTASection() {
           <div className="max-w-3xl mx-auto">
             {/* Header */}
             <div className="text-center mb-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/20 border border-emerald-500/30 rounded-full mb-4">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-sm font-medium text-emerald-300">
-                  {availableTechnicians} Techniker jetzt verfügbar
-                </span>
-              </div>
-
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
                 Verstopfung?{" "}
                 <span className="text-primary">Rufen Sie jetzt an.</span>
@@ -64,7 +52,7 @@ export default function CTASection() {
               <div className="flex items-center gap-2 text-white/90">
                 <Clock className="w-5 h-5 text-primary" />
                 <span className="text-sm font-medium">
-                  {company.urgency.responseTimeDisplay} vor Ort
+                  Termin nach Absprache
                 </span>
               </div>
               <div className="flex items-center gap-2 text-white/90">
@@ -95,8 +83,7 @@ export default function CTASection() {
 
             {/* Reassurance */}
             <p className="text-center text-sm text-gray-400 mt-6">
-              24/7 erreichbar • Auch nachts & am Wochenende • Keine versteckten
-              Kosten
+              Telefonischer Notdienst für Amberg und die Oberpfalz
             </p>
           </div>
         </div>

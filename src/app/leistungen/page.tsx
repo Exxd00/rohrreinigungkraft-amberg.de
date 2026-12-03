@@ -36,8 +36,7 @@ export default function LeistungenPage() {
               Unsere <span className="text-gradient">Leistungen</span>
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300">
-              Professionelle Rohrreinigung, Kanalreinigung und mehr. Finden Sie
-              die passende Lösung für Ihr Problem.
+              Leistungen für Amberg und Umgebung. Suchen Sie nach Ihrem Anliegen oder wählen Sie eine Kategorie.
             </p>
           </div>
         </div>
@@ -52,6 +51,7 @@ export default function LeistungenPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <Input
                 type="text"
+                aria-label="Leistung suchen"
                 placeholder="Leistung suchen..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -153,7 +153,7 @@ export default function LeistungenPage() {
               Nicht sicher, welche Leistung Sie benötigen?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Rufen Sie uns an - wir beraten Sie kostenlos und unverbindlich!
+              Beschreiben Sie am Telefon, welcher Ablauf betroffen ist und seit wann das Problem besteht.
             </p>
             <Button
               asChild

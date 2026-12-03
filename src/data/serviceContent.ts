@@ -1,1073 +1,160 @@
-/**
- * Enhanced service content for AEO optimization
- * Adds depth to service pages with:
- * - Problem consequences ("Was passiert wenn...")
- * - Urgency indicators ("Wann ist es ernst?")
- * - Common causes
- * - DIY tips (when to try vs. when to call)
- * - FAQ for each service
- */
+import { diagnosisPackagePriceFrom } from "./packages.ts";
+import { formatServicePrice } from "./service-pricing.ts";
 
-export interface EnhancedServiceContent {
-  slug: string;
-  heroHeadline: string;
-  heroSubheadline: string;
-  consequences: {
-    title: string;
-    items: string[];
-    urgentWarning: string;
-  };
-  whenSerious: {
-    title: string;
-    signs: string[];
-    callImmediately: string[];
-  };
-  causes: {
-    title: string;
-    common: { cause: string; solution: string }[];
-  };
-  diyTips: {
-    title: string;
-    canTry: string[];
-    dontDo: string[];
-    callWhen: string;
-  };
-  process: {
-    title: string;
-    steps: { step: number; title: string; description: string }[];
-  };
+interface ServiceGuide {
+  title: string;
+  body: string;
+  preparation: string;
   faq: { question: string; answer: string }[];
 }
 
-export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
+const guides: Record<string, ServiceGuide> = {
   "toilette-verstopft": {
-    slug: "toilette-verstopft",
-    heroHeadline: "Toilette verstopft?",
-    heroSubheadline:
-      "Wir lösen das Problem – Sie wissen vorher, was es kostet.",
-    consequences: {
-      title: "Was passiert, wenn Sie warten?",
-      items: [
-        "Wasser kann überlaufen und Boden/Decke beschädigen",
-        "Bakterien und Keime breiten sich aus",
-        "Geruchsbelästigung wird stärker",
-        "Verstopfung kann tiefer wandern und teurer werden",
-        "Bei Mehrfamilienhaus: Nachbarn betroffen",
-      ],
-      urgentWarning:
-        "Bei drohendem Überlauf: Sofort handeln! Wasserschäden kosten ein Vielfaches der Reinigung.",
-    },
-    whenSerious: {
-      title: "Wann ist es ernst?",
-      signs: [
-        "Wasser steigt nach dem Spülen und sinkt sehr langsam",
-        "Gluckernde Geräusche aus anderen Abflüssen",
-        "Unangenehmer Geruch trotz Lüften",
-        "Wasser tritt an anderen Stellen aus",
-      ],
-      callImmediately: [
-        "Wasser droht überzulaufen",
-        "Braunes Wasser kommt aus der Toilette",
-        "Mehrere Abflüsse gleichzeitig verstopft",
-        "Abwasser drückt aus Bodenablauf",
-      ],
-    },
-    causes: {
-      title: "Typische Ursachen",
-      common: [
-        {
-          cause: "Feuchttücher (auch 'spülbare'!)",
-          solution: "Nie ins WC – immer in den Mülleimer",
-        },
-        {
-          cause: "Zu viel Toilettenpapier",
-          solution: "Weniger auf einmal, mehrmals spülen",
-        },
-        { cause: "Hygieneartikel/Binden", solution: "Gehören in den Restmüll" },
-        {
-          cause: "Kinderspielzeug/Fremdkörper",
-          solution: "WC-Deckel immer schließen",
-        },
-        {
-          cause: "Kalk- und Urinstein",
-          solution: "Regelmäßige Reinigung, bei Bedarf Entkalkung",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Was können Sie selbst versuchen?",
-      canTry: [
-        "Pümpel (Saugglocke) mehrmals kräftig anwenden",
-        "Heißes (nicht kochendes!) Wasser mit Spülmittel",
-        "5-10 Minuten warten und nochmal spülen",
-      ],
-      dontDo: [
-        "KEINE chemischen Rohrreiniger – schädigen Rohre und Umwelt",
-        "NICHT mit Draht oder spitzen Gegenständen stochern",
-        "NICHT weiter spülen wenn Wasser steigt",
-      ],
-      callWhen:
-        "Wenn der Pümpel nach 3-4 Versuchen nicht hilft oder das Problem wiederkehrt – rufen Sie uns an.",
-    },
-    process: {
-      title: "So läuft unser Einsatz ab",
-      steps: [
-        {
-          step: 1,
-          title: "Anruf",
-          description:
-            "Sie schildern das Problem. Wir nennen die voraussichtliche Ankunftszeit.",
-        },
-        {
-          step: 2,
-          title: "Diagnose",
-          description: "Vor Ort prüfen wir Ursache, Umfang und nötige Technik.",
-        },
-        {
-          step: 3,
-          title: "Faire Abrechnung",
-          description:
-            "Wir nennen den genauen Preis. Erst dann entscheiden Sie.",
-        },
-        {
-          step: 4,
-          title: "Reinigung",
-          description:
-            "Mit Spirale oder Hochdruck beseitigen wir die Verstopfung.",
-        },
-        {
-          step: 5,
-          title: "Prüfung",
-          description:
-            "Funktionstest – erst wenn alles läuft, sind wir fertig.",
-        },
-      ],
-    },
+    title: "Wenn das Wasser nach dem Spülen steigt",
+    body: "Spülen Sie nicht erneut. Läuft das Wasser auch in der Dusche oder im Bodenablauf hoch, sagen Sie uns das beim Anruf. Dann kommt neben dem WC-Anschluss auch eine gemeinsame Leitung als Ursache infrage.",
+    preparation:
+      "Halten Sie den Bereich um das WC frei. Teilen Sie uns mit, ob ein Gegenstand hineingefallen ist oder ob Reinigungsmittel im Becken stehen.",
     faq: [
       {
-        question: "Wie lange dauert die Entstopfung einer Toilette?",
-        answer:
-          "Eine normale Toilettenverstopfung ist in 15-30 Minuten behoben. Bei tiefsitzenden Problemen kann es bis zu einer Stunde dauern.",
+        question: "Was kostet die Hilfe bei einer verstopften Toilette?",
+        answer: `Für das Entstopfen einer Toilette gilt ${formatServicePrice("toilette-verstopft")}. Den Umfang, die Anfahrt und gegebenenfalls anfallende Zuschläge besprechen wir vor der Beauftragung.`,
       },
       {
-        question: "Kann die Verstopfung wiederkommen?",
+        question: "Ist die Toilette nach der Reinigung wieder nutzbar?",
         answer:
-          "Wenn die Ursache beseitigt ist, nicht. Bei wiederkehrenden Verstopfungen empfehlen wir eine Kamera-Inspektion, um das tiefere Problem zu finden.",
-      },
-      {
-        question: "Machen Sie auch am Sonntag Toiletten frei?",
-        answer:
-          "Ja, unser 24/7 Notdienst ist auch sonntags und an Feiertagen erreichbar. Notdienst-Zuschläge werden vorher kommuniziert.",
+          "Vor Ort lässt sich durch einen Spülversuch prüfen, wie das Wasser abläuft. Zeigen sich weiter Auffälligkeiten, besprechen wir die nächsten Schritte mit Ihnen.",
       },
     ],
   },
-
   "rohrreinigung-notdienst": {
-    slug: "rohrreinigung-notdienst",
-    heroHeadline: "Rohr-Notfall?",
-    heroSubheadline:
-      "24/7 für Sie da – Anfahrtszeit ehrlich am Telefon genannt.",
-    consequences: {
-      title: "Warum jetzt handeln?",
-      items: [
-        "Wasserschäden werden mit jeder Minute teurer",
-        "Durchnässte Böden und Wände können Schimmel bilden",
-        "Abwasser enthält Bakterien – Gesundheitsrisiko",
-        "Bei Mehrfamilienhäusern: Haftung gegenüber Nachbarn",
-        "Versicherungen zahlen nur bei schnellem Handeln",
-      ],
-      urgentWarning:
-        "Jede Minute zählt! Wasserschäden können 10x teurer sein als die Rohrreinigung.",
-    },
-    whenSerious: {
-      title: "Das ist ein Notfall:",
-      signs: [
-        "Wasser tritt aus Rohren oder Abflüssen aus",
-        "Abwasser drückt zurück (Rückstau)",
-        "Überschwemmung im Keller",
-        "Die einzige Toilette ist unbenutzbar",
-      ],
-      callImmediately: [
-        "Wasser läuft unkontrolliert",
-        "Starker Abwassergeruch",
-        "Geräusche aus den Rohren (Gluckern, Blubbern)",
-        "Feuchte Stellen an Wänden erscheinen plötzlich",
-      ],
-    },
-    causes: {
-      title: "Häufige Notfall-Ursachen",
-      common: [
-        { cause: "Verstopfung im Hauptkanal", solution: "Hochdruck-Spülung" },
-        { cause: "Wurzeleinwuchs", solution: "Wurzelfräse + Inspektion" },
-        { cause: "Rohrbruch", solution: "Lokalisierung + Reparatur" },
-        { cause: "Fremdkörper im System", solution: "Kamera + Bergung" },
-        {
-          cause: "Fettablagerungen (Gewerbe)",
-          solution: "Fettlöser + Hochdruck",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Sofortmaßnahmen bis wir da sind",
-      canTry: [
-        "Hauptwasserhahn abdrehen",
-        "Betroffene Abflüsse nicht mehr benutzen",
-        "Handtücher/Lappen auslegen um Ausbreitung zu stoppen",
-        "Fenster öffnen bei Geruch",
-        "Fotos für Versicherung machen",
-      ],
-      dontDo: [
-        "Nicht weiter spülen oder Wasser laufen lassen",
-        "Keine elektrischen Geräte im Wasser betreiben",
-        "Nicht selbst an Rohren herumschrauben",
-      ],
-      callWhen:
-        "Bei jedem Anzeichen von Überlauf oder Rückstau – sofort anrufen!",
-    },
-    process: {
-      title: "Unser Notdienst-Ablauf",
-      steps: [
-        {
-          step: 1,
-          title: "Sofort-Annahme",
-          description: "24/7 persönlich erreichbar – kein Callcenter.",
-        },
-        {
-          step: 2,
-          title: "Anfahrt",
-          description:
-            "Techniker ist schnellstmöglich bei Ihnen – Zeit wird ehrlich am Telefon genannt.",
-        },
-        {
-          step: 3,
-          title: "Schadenbegrenzung",
-          description: "Erst das Wasser stoppen, dann Ursache finden.",
-        },
-        {
-          step: 4,
-          title: "Faire Abrechnung",
-          description: "Auch im Notfall nachvollziehbar nach tatsächlichem Aufwand.",
-        },
-        {
-          step: 5,
-          title: "Dokumentation",
-          description: "Fotos und Bericht für Ihre Versicherung.",
-        },
-      ],
-    },
+    title: "Was der Notdienst wissen muss",
+    body: "Wenn Abwasser austritt, nutzen Sie die betroffenen Abläufe nicht weiter. Beschreiben Sie beim Anruf zuerst, wo das Wasser austritt und ob der Pegel steigt. Anschließend klären wir die Einsatzadresse, den Zugang und die Verfügbarkeit.",
+    preparation:
+      "Nennen Sie eine Rufnummer für Rückfragen und sorgen Sie dafür, dass die vereinbarte Ansprechperson erreichbar ist. In einer Wohnanlage sollte auch die Hausverwaltung von einem Rückstau erfahren.",
     faq: [
       {
-        question: "Ist der Notdienst nachts teurer?",
+        question: "Wie erfahre ich, wann jemand kommt?",
         answer:
-          "Die Grundpreise bleiben gleich. Nachts (22-6 Uhr) +40€, Wochenende +30€, Abends +20€. Diese Zuschläge nennen wir VORHER am Telefon.",
+          "Mit der Adresse und der aktuellen Einsatzlage können wir Ihnen am Telefon sagen, ob ein Einsatz möglich ist und mit welcher Ankunftszeit Sie rechnen können.",
       },
       {
-        question: "Wie schnell können Sie da sein?",
-        answer:
-          "In Amberg und Umgebung in der Regel 20-40 Minuten. Wir nennen Ihnen die realistische Ankunftszeit bereits am Telefon.",
-      },
-      {
-        question: "Zahlt meine Versicherung?",
-        answer:
-          "Das hängt von Ihrer Police ab. Wir erstellen eine detaillierte Dokumentation, die Sie bei Ihrer Versicherung einreichen können.",
+        question: "Was kostet ein Notdiensteinsatz?",
+        answer: `Für den Notdienst gilt ${formatServicePrice("rohrreinigung-notdienst")}. Die Kosten für die konkrete Leistung, Anfahrt und mögliche Zuschläge erfahren Sie vor der Beauftragung.`,
       },
     ],
   },
-
   kanalreinigung: {
-    slug: "kanalreinigung",
-    heroHeadline: "Kanal verstopft?",
-    heroSubheadline:
-      "Professionelle Kanalreinigung mit Hochdruck – nachvollziehbar nach Aufwand abgerechnet.",
-    consequences: {
-      title: "Was passiert bei verstopftem Kanal?",
-      items: [
-        "Rückstau: Abwasser drückt in Haus zurück",
-        "Überschwemmung von Keller und Tiefgarage möglich",
-        "Schäden an Bausubstanz durch stehendes Wasser",
-        "Gesundheitsrisiko durch Bakterien und Keime",
-        "Geruchsbelästigung in der gesamten Umgebung",
-      ],
-      urgentWarning:
-        "Ein verstopfter Kanal betrifft oft das ganze Haus. Schnelles Handeln verhindert teure Folgeschäden.",
-    },
-    whenSerious: {
-      title: "Anzeichen für Kanalprobleme",
-      signs: [
-        "Mehrere Abflüsse gleichzeitig langsam",
-        "Gluckern aus Toilette wenn Waschmaschine läuft",
-        "Wasser im Bodenablauf steigt",
-        "Unangenehmer Geruch im Keller",
-      ],
-      callImmediately: [
-        "Abwasser tritt aus Bodenablauf aus",
-        "Toilette im Erdgeschoss blubbert",
-        "Wasser steht im Revisionsschacht",
-        "Mehrere Wohnungen gleichzeitig betroffen",
-      ],
-    },
-    causes: {
-      title: "Typische Kanalverstopfungen",
-      common: [
-        { cause: "Wurzeleinwuchs", solution: "Wurzelfräse, danach Inspektion" },
-        {
-          cause: "Fett- und Seifenablagerungen",
-          solution: "Hochdruck-Spülung",
-        },
-        { cause: "Fremdkörper", solution: "Kamera-Ortung und Bergung" },
-        { cause: "Rohrversatz/Bruch", solution: "Inspektion, ggf. Sanierung" },
-        {
-          cause: "Sedimente und Schlamm",
-          solution: "Regelmäßige Wartungsspülung",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Können Sie selbst etwas tun?",
-      canTry: [
-        "Revisionsschacht öffnen und Wasserstand prüfen",
-        "Keine weiteren Abflüsse benutzen",
-        "Dokumentieren Sie die Situation (Fotos)",
-      ],
-      dontDo: [
-        "NICHT selbst in den Kanal einsteigen – Erstickungsgefahr!",
-        "Keine chemischen Reiniger in den Kanal schütten",
-        "Nicht mit Gartenschlauch versuchen zu spülen",
-      ],
-      callWhen:
-        "Bei Kanalverstopfungen ist professionelles Equipment erforderlich. Rufen Sie uns an.",
-    },
-    process: {
-      title: "Ablauf der Kanalreinigung",
-      steps: [
-        {
-          step: 1,
-          title: "Bestandsaufnahme",
-          description: "Wir prüfen Schächte und Zugänge.",
-        },
-        {
-          step: 2,
-          title: "Kamera (optional)",
-          description: "Bei Bedarf Inspektion zur Ursachenfindung.",
-        },
-        {
-          step: 3,
-          title: "Faire Abrechnung",
-          description: "Sie wissen den Preis, bevor wir starten.",
-        },
-        {
-          step: 4,
-          title: "Hochdruck-Spülung",
-          description: "Bis 200 bar – löst alle Ablagerungen.",
-        },
-        {
-          step: 5,
-          title: "Kontrolle",
-          description: "Abschließende Prüfung des Abflusses.",
-        },
-      ],
-    },
+    title: "Wenn mehrere Abläufe gleichzeitig betroffen sind",
+    body: "Gluckert das WC, sobald die Waschmaschine abpumpt, oder steigt Wasser aus dem Bodenablauf, kann die Störung in einem gemeinsam genutzten Leitungsabschnitt liegen. Eine Spülung über einen geeigneten Zugang kann Ablagerungen lösen und austragen.",
+    preparation:
+      "Teilen Sie uns mit, wo ein Revisionszugang liegt und ob mehrere Wohnungen betroffen sind. Lassen Sie Schachtdeckel geschlossen und Schächte für die Untersuchung durch Fachpersonal frei.",
     faq: [
       {
-        question: "Wie oft sollte der Kanal gereinigt werden?",
+        question: "Wird bei der Kanalreinigung immer eine Kamera eingesetzt?",
         answer:
-          "Bei Wohnhäusern empfehlen wir alle 2-3 Jahre eine präventive Reinigung. Bei Gastronomie/Gewerbe: häufiger je nach Nutzung.",
+          "Ob eine Kamera sinnvoll ist, hängt vom Befund ab. Etwa bei wiederkehrenden Blockaden kann sie einen Versatz oder Wurzeln sichtbar machen. Zweck, Umfang und Preis erklären wir, bevor Sie die zusätzliche Untersuchung beauftragen.",
       },
       {
-        question: "Kann Hochdruck meine Rohre beschädigen?",
+        question: "Welches Reinigungsverfahren passt zu meiner Leitung?",
         answer:
-          "Nein, wenn professionell durchgeführt. Wir passen den Druck an den Rohrzustand an.",
-      },
-      {
-        question: "Reinigen Sie auch bei Wohnungseigentümergemeinschaften?",
-        answer:
-          "Ja, wir arbeiten regelmäßig mit WEGs und Hausverwaltungen. Wir bieten auch Wartungsverträge an.",
+          "Dafür sind der erreichbare Leitungsabschnitt, sein Zustand und die Art der Ablagerung wichtig. Vor den Arbeiten besprechen wir, ob Spültechnik oder eine mechanische Reinigung infrage kommt.",
       },
     ],
   },
-
   "kamera-inspektion": {
-    slug: "kamera-inspektion",
-    heroHeadline: "Rohrproblem? Sehen statt raten.",
-    heroSubheadline: "TV-Kamera-Inspektion zeigt genau, was im Rohr los ist.",
-    consequences: {
-      title: "Warum eine Inspektion sinnvoll ist",
-      items: [
-        "Exakte Ursachenfindung statt Vermutungen",
-        "Verhindert unnötige Reparaturen",
-        "Dokumentation für Versicherung oder Vermieter",
-        "Früherkennung von Schäden spart Kosten",
-        "Wichtig vor Hauskauf oder Sanierung",
-      ],
-      urgentWarning:
-        "Bei wiederkehrenden Verstopfungen ist eine Inspektion Pflicht – sonst behandeln Sie nur Symptome.",
-    },
-    whenSerious: {
-      title: "Wann eine Inspektion empfohlen wird",
-      signs: [
-        "Verstopfung kehrt immer wieder",
-        "Unklare Ursache trotz Reinigung",
-        "Verdacht auf Rohrschaden oder Wurzeln",
-        "Vor Kauf oder Verkauf einer Immobilie",
-      ],
-      callImmediately: [
-        "Plötzlicher Anstieg der Wasserschäden",
-        "Verdacht auf Rohrbruch",
-        "Unerklärlicher Wasserverlust",
-        "Geruch ohne erkennbare Ursache",
-      ],
-    },
-    causes: {
-      title: "Was die Kamera findet",
-      common: [
-        {
-          cause: "Wurzeleinwuchs",
-          solution: "Sichtbar machen, dann gezielt entfernen",
-        },
-        { cause: "Rohrversatz", solution: "Exakte Position für Reparatur" },
-        {
-          cause: "Risse und Brüche",
-          solution: "Dokumentation für Sanierungsplanung",
-        },
-        { cause: "Ablagerungen", solution: "Art und Umfang erkennen" },
-        { cause: "Fremdkörper", solution: "Lokalisieren und bergen" },
-      ],
-    },
-    diyTips: {
-      title: "Kann ich das selbst prüfen?",
-      canTry: [
-        "Sichtprüfung an Revisionsschächten",
-        "Dokumentation der Symptome (wann, wo, wie oft)",
-        "Fotos von sichtbaren Problemen machen",
-      ],
-      dontDo: [
-        "Keine Taschenlampen in Rohre stecken (Verlustgefahr)",
-        "Nicht blind Chemie in Rohre schütten",
-        "Nicht raten – eine Inspektion kostet weniger als eine falsche Reparatur",
-      ],
-      callWhen:
-        "Für eine professionelle Inspektion mit HD-Kamera und Dokumentation.",
-    },
-    process: {
-      title: "Ablauf der Kamera-Inspektion",
-      steps: [
-        {
-          step: 1,
-          title: "Vorbereitung",
-          description: "Wir verschaffen uns Zugang zum Rohrsystem.",
-        },
-        {
-          step: 2,
-          title: "Kamerafahrt",
-          description: "HD-Kamera zeigt live, was im Rohr ist.",
-        },
-        {
-          step: 3,
-          title: "Dokumentation",
-          description: "Fotos und Video der relevanten Stellen.",
-        },
-        {
-          step: 4,
-          title: "Auswertung",
-          description: "Wir erklären Ihnen, was wir gefunden haben.",
-        },
-        {
-          step: 5,
-          title: "Empfehlung",
-          description: "Schriftlicher Bericht mit Handlungsoptionen.",
-        },
-      ],
-    },
+    title: "Welche Frage soll die Kamera klären?",
+    body: "Wenn eine Leitung trotz Reinigung erneut verstopft, können Aufnahmen zeigen, ob etwa Wurzeln, ein Rohrversatz oder eine sichtbare Schadstelle den Durchfluss behindern. Vor dem Auftrag erklären wir, welchen Abschnitt wir untersuchen wollen, welche Bilder möglich sind und was die Befahrung kosten soll.",
+    preparation:
+      "Nennen Sie uns bekannte Revisionsöffnungen und frühere Störungen. Wenn Sie Bilder oder einen schriftlichen Bericht benötigen, vereinbaren Sie die Dokumentation ausdrücklich. Eine Reparatur beauftragen Sie gesondert.",
     faq: [
       {
-        question: "Was kostet eine Kamera-Inspektion?",
-        answer:
-          "Die Inspektion kostet pauschal 149€ inklusive Dokumentation. Bei kombinierter Reinigung kann sie günstiger werden.",
+        question: "Was kostet die Kamera-Inspektion?",
+        answer: `Die TV-Inspektion kostet ${formatServicePrice("kamera-inspektion")}. Das Diagnosepaket mit schriftlichem Befundbericht kostet ab ${diagnosisPackagePriceFrom} € inkl. MwSt. Sie entscheiden nach der Erläuterung über die Beauftragung.`,
       },
       {
-        question: "Bekomme ich die Aufnahmen?",
+        question: "Kann die Kamera jede Schadstelle zeigen?",
         answer:
-          "Ja, Sie erhalten Fotos, Video und einen schriftlichen Befundbericht.",
-      },
-      {
-        question: "Wie weit kann die Kamera ins Rohr?",
-        answer:
-          "Unsere Kamerasysteme können bis zu 60 Meter ins Rohrsystem fahren.",
+          "Sicht und Reichweite hängen vom Zugang, von Bögen und vom Zustand der Leitung ab. Bei einer vollständig blockierten oder mit Wasser gefüllten Leitung kann eine Reinigung nötig sein. Deren Umfang und Preis besprechen wir mit Ihnen separat.",
       },
     ],
   },
-
   abflussreinigung: {
-    slug: "abflussreinigung",
-    heroHeadline: "Abfluss verstopft?",
-    heroSubheadline:
-      "Schnelle Hilfe für Küche, Bad und Dusche – fachgerecht und aufwandsgerecht abgerechnet.",
-    consequences: {
-      title: "Was passiert bei verstopftem Abfluss?",
-      items: [
-        "Wasser staut sich und kann überlaufen",
-        "Schlechte Gerüche breiten sich aus",
-        "Bakterien und Schimmel können entstehen",
-        "Bei Küche: Hygieneproblem mit Lebensmitteln",
-        "Verstopfung wandert tiefer – wird teurer",
-      ],
-      urgentWarning:
-        "Je länger Sie warten, desto weiter wandert die Verstopfung ins System.",
-    },
-    whenSerious: {
-      title: "Wann sollten Sie handeln?",
-      signs: [
-        "Wasser läuft nur noch langsam ab",
-        "Gluckernde Geräusche beim Ablaufen",
-        "Unangenehmer Geruch aus dem Abfluss",
-        "Wasser staut sich beim Händewaschen",
-      ],
-      callImmediately: [
-        "Wasser läuft gar nicht mehr ab",
-        "Abfluss 'blubbert' zurück",
-        "Übler Geruch trotz Reinigung",
-        "Mehrere Abflüsse gleichzeitig betroffen",
-      ],
-    },
-    causes: {
-      title: "Typische Ursachen nach Ort",
-      common: [
-        {
-          cause: "Bad: Haare und Seifenreste",
-          solution: "Spirale oder Hochdruck",
-        },
-        {
-          cause: "Küche: Fett und Speisereste",
-          solution: "Fettlösung + Spülung",
-        },
-        {
-          cause: "Dusche: Haare in der Ablaufrinne",
-          solution: "Reinigung + Sieb empfohlen",
-        },
-        {
-          cause: "Waschbecken: Zahnpasta-Ablagerungen",
-          solution: "Siphonreinigung",
-        },
-        {
-          cause: "Alle: Zu kleine Fallrohre (Altbau)",
-          solution: "Regelmäßige Wartung",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Erste Hilfe für leichte Fälle",
-      canTry: [
-        "Heißes Wasser mit Spülmittel einwirken lassen",
-        "Pümpel (Saugglocke) verwenden",
-        "Siphon unter dem Waschbecken reinigen",
-        "Haarsieb regelmäßig leeren",
-      ],
-      dontDo: [
-        "KEINE Chemie-Reiniger – schädigen Rohre und Umwelt",
-        "KEIN kochendes Wasser bei Kunststoffrohren",
-        "NICHT mit Draht stochern – kann Rohre beschädigen",
-      ],
-      callWhen:
-        "Wenn der Pümpel nicht hilft oder das Problem immer wiederkommt.",
-    },
-    process: {
-      title: "So reinigen wir Ihren Abfluss",
-      steps: [
-        {
-          step: 1,
-          title: "Diagnose",
-          description: "Wir finden heraus, wo und was verstopft.",
-        },
-        {
-          step: 2,
-          title: "Faire Abrechnung",
-          description: "Sie erfahren den Preis vor der Arbeit.",
-        },
-        {
-          step: 3,
-          title: "Reinigung",
-          description: "Mit Spirale oder Hochdruck – je nach Bedarf.",
-        },
-        {
-          step: 4,
-          title: "Test",
-          description: "Wir prüfen, ob alles wieder frei abläuft.",
-        },
-        {
-          step: 5,
-          title: "Tipps",
-          description: "Wir zeigen, wie Sie vorbeugen können.",
-        },
-      ],
-    },
+    title: "Einzelnen Ablauf oder gemeinsame Leitung eingrenzen",
+    body: "Ein langsam ablaufendes Waschbecken kann auf Rückstände im Siphon hindeuten. Läuft zugleich Wasser in der Dusche hoch, liegt die Ursache möglicherweise weiter hinten. Beschreiben Sie, was beim Benutzen der verschiedenen Abläufe passiert.",
+    preparation:
+      "Räumen Sie den Bereich um den Ablauf frei. Falls Sie Reiniger verwendet haben, nennen Sie das Mittel und mischen Sie keine weiteren Produkte hinzu.",
     faq: [
       {
-        question: "Muss der ganze Abfluss freigelegt werden?",
+        question: "Muss der Ablauf freigelegt werden?",
         answer:
-          "Nein, in den meisten Fällen reicht eine Reinigung über den bestehenden Zugang. Wir beschädigen nichts.",
+          "Oft ist ein Zugang über den Ablauf oder Siphon möglich. Wenn zusätzliche Arbeiten nötig werden, erläutern wir den Grund und die Kosten vor Ihrer Freigabe.",
       },
       {
-        question: "Hilft ein chemischer Rohrreiniger?",
+        question: "Wie kann ich neuen Ablagerungen vorbeugen?",
         answer:
-          "Kurzfristig vielleicht, langfristig schädigt er Ihre Rohre und die Umwelt. Wir raten davon ab.",
-      },
-      {
-        question: "Wie kann ich Verstopfungen vorbeugen?",
-        answer:
-          "Haarsiebe verwenden, kein Fett in den Abfluss, regelmäßig heißes Wasser durchlaufen lassen.",
+          "Ein Sieb hält Haare und grobe Speisereste zurück. Lassen Sie Fett abkühlen und entsorgen Sie es getrennt, damit es sich nicht in der Leitung ablagert.",
       },
     ],
   },
-
   rohrreinigung: {
-    slug: "rohrreinigung",
-    heroHeadline: "Rohr verstopft?",
-    heroSubheadline:
-      "Professionelle Rohrreinigung – Sie wissen den Preis, bevor wir anfangen.",
-    consequences: {
-      title: "Was passiert bei verstopften Rohren?",
-      items: [
-        "Abwasser staut sich und kann überlaufen",
-        "Unangenehme Gerüche im ganzen Haus",
-        "Verstopfung wandert tiefer ins System",
-        "Ohne Behandlung: Rohrschäden möglich",
-        "Hygienische Probleme für die ganze Familie",
-      ],
-      urgentWarning:
-        "Je länger Sie warten, desto komplizierter wird die Reinigung. Früh handeln spart Geld.",
-    },
-    whenSerious: {
-      title: "Wann ist professionelle Hilfe nötig?",
-      signs: [
-        "Wasser läuft langsamer ab als normal",
-        "Gluckernde Geräusche aus Abflüssen",
-        "Unangenehmer Geruch trotz Reinigung",
-        "Das Problem kehrt immer wieder",
-      ],
-      callImmediately: [
-        "Wasser tritt aus Rohren aus",
-        "Mehrere Abflüsse gleichzeitig verstopft",
-        "Rückstau aus Bodenabläufen",
-        "Die einzige Toilette ist unbenutzbar",
-      ],
-    },
-    causes: {
-      title: "Häufige Ursachen für Verstopfungen",
-      common: [
-        { cause: "Haare und Seifenreste (Bad)", solution: "Spiralreinigung" },
-        {
-          cause: "Fett und Essensreste (Küche)",
-          solution: "Hochdruck + Fettlöser",
-        },
-        {
-          cause: "Feuchttücher und Hygieneartikel",
-          solution: "Mechanische Entfernung",
-        },
-        {
-          cause: "Kalk und Ablagerungen (Altbau)",
-          solution: "Regelmäßige Wartung",
-        },
-        {
-          cause: "Wurzeleinwuchs (Hauptleitung)",
-          solution: "Wurzelfräse + Inspektion",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Was Sie selbst versuchen können",
-      canTry: [
-        "Pümpel bei einfachen Verstopfungen",
-        "Heißes Wasser mit Spülmittel",
-        "Haarsiebe regelmäßig leeren",
-        "Siphon reinigen (unter Waschbecken)",
-      ],
-      dontDo: [
-        "KEINE chemischen Rohrreiniger – schädlich für Rohre",
-        "NICHT mit Draht oder spitzen Gegenständen stochern",
-        "NICHT bei tiefen Verstopfungen selbst probieren",
-      ],
-      callWhen:
-        "Wenn der Pümpel nicht hilft oder die Verstopfung tiefer sitzt.",
-    },
-    process: {
-      title: "So läuft die Rohrreinigung ab",
-      steps: [
-        {
-          step: 1,
-          title: "Anruf",
-          description: "Sie schildern das Problem kurz.",
-        },
-        {
-          step: 2,
-          title: "Diagnose",
-          description: "Wir prüfen vor Ort – kostenlos.",
-        },
-        {
-          step: 3,
-          title: "Faire Abrechnung",
-          description: "Sie kennen den Preis, bevor wir starten.",
-        },
-        {
-          step: 4,
-          title: "Reinigung",
-          description: "Mit Spirale oder Hochdruck.",
-        },
-        { step: 5, title: "Prüfung", description: "Alles muss frei ablaufen." },
-      ],
-    },
+    title: "Wo sitzt die Verstopfung?",
+    body: "Entscheidend ist, ob der Durchfluss nur an einer Stelle stockt oder mehrere Abläufe reagieren. Je nach Zugang und Rohrzustand kommen eine mechanische Spirale oder eine Spülung infrage. Nach der Reinigung wird der Ablauf geprüft.",
+    preparation:
+      "Nennen Sie betroffene Räume, das Stockwerk und bekannte Revisionsöffnungen. Berichten Sie auch, wann die Leitung zuletzt gereinigt wurde und ob sich das Problem wiederholt.",
     faq: [
-      {
-        question: "Was kostet eine Rohrreinigung?",
-        answer:
-          "Die Kosten richten sich nach Tiefe, Ursache, Zugänglichkeit und benötigter Technik.",
-      },
       {
         question: "Wie lange dauert eine Rohrreinigung?",
         answer:
-          "Die meisten Verstopfungen sind in 15-45 Minuten behoben. Komplexe Fälle bis zu 2 Stunden.",
+          "Der Zeitbedarf hängt von der Lage der Blockade, vom Zugang und vom gewählten Verfahren ab. Vor Ort lässt sich der Aufwand genauer eingrenzen.",
       },
       {
-        question: "Kann ich die Verstopfung selbst lösen?",
+        question: "Wie wird eine wiederkehrende Blockade abgeklärt?",
         answer:
-          "Bei leichten Verstopfungen können Sie einen Pümpel versuchen. Bei tieferen Problemen lieber uns anrufen.",
+          "Nach der Reinigung kann eine Kamerabefahrung sinnvoll sein, wenn die Ursache weiter unklar ist. Wir erläutern Fragestellung und Kosten, bevor Sie eine solche Untersuchung freigeben.",
       },
     ],
   },
-
   "dusche-verstopft": {
-    slug: "dusche-verstopft",
-    heroHeadline: "Dusche verstopft?",
-    heroSubheadline: "Schnelle Hilfe – das Wasser fließt wieder ab.",
-    consequences: {
-      title: "Was passiert bei verstopfter Dusche?",
-      items: [
-        "Wasser steht in der Duschwanne",
-        "Schimmelbildung durch stehende Feuchtigkeit",
-        "Unangenehme Gerüche im Badezimmer",
-        "Dusche wird unbenutzbar",
-        "Verstopfung kann sich verschlimmern",
-      ],
-      urgentWarning:
-        "Stehende Feuchtigkeit fördert Schimmelbildung – das ist ein Gesundheitsrisiko.",
-    },
-    whenSerious: {
-      title: "Wann sollten Sie handeln?",
-      signs: [
-        "Wasser läuft nur langsam ab",
-        "Wasser steht bis zu den Knöcheln",
-        "Gluckernde Geräusche beim Ablaufen",
-        "Geruch aus dem Abfluss",
-      ],
-      callImmediately: [
-        "Wasser läuft gar nicht mehr ab",
-        "Wasser drückt aus dem Abfluss zurück",
-        "Verstopfung trotz Pümpel",
-        "Problem kommt immer wieder",
-      ],
-    },
-    causes: {
-      title: "Warum ist die Dusche verstopft?",
-      common: [
-        {
-          cause: "Haare – die #1 Ursache!",
-          solution: "Spirale + Haarsieb empfohlen",
-        },
-        { cause: "Seifenreste und Shampoo", solution: "Hochdruck-Spülung" },
-        { cause: "Kalkablagerungen", solution: "Mechanische Reinigung" },
-        { cause: "Verstopfte Ablaufrinne", solution: "Rinne reinigen" },
-        {
-          cause: "Tiefere Verstopfung im Rohr",
-          solution: "Professionelle Rohrreinigung",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Das können Sie versuchen",
-      canTry: [
-        "Haare sichtbar entfernen",
-        "Pümpel bei leichten Verstopfungen",
-        "Ablaufgitter abnehmen und reinigen",
-        "Heißes Wasser einwirken lassen",
-      ],
-      dontDo: [
-        "KEINE Chemie – schädigt Rohre und Fugen",
-        "NICHT mit Draht stochern – kann Rohr beschädigen",
-        "NICHT ignorieren – wird nur schlimmer",
-      ],
-      callWhen: "Wenn Haare entfernen und Pümpel nicht helfen.",
-    },
-    process: {
-      title: "So reinigen wir Ihre Dusche",
-      steps: [
-        {
-          step: 1,
-          title: "Diagnose",
-          description: "Wir prüfen, wo die Verstopfung sitzt.",
-        },
-        {
-          step: 2,
-          title: "Faire Abrechnung",
-          description: "Nachvollziehbar nach erforderlicher Leistung und Aufwand.",
-        },
-        {
-          step: 3,
-          title: "Reinigung",
-          description: "Mit Spirale oder Mini-Hochdruck.",
-        },
-        {
-          step: 4,
-          title: "Test",
-          description: "Wasser muss schnell ablaufen.",
-        },
-        { step: 5, title: "Tipp", description: "Wir empfehlen ein Haarsieb." },
-      ],
-    },
+    title: "Wenn das Wasser in der Duschwanne stehen bleibt",
+    body: "Entfernen Sie erreichbare Haare aus dem Sieb. Läuft das Wasser weiterhin langsam ab oder steigt es beim Benutzen des Waschbeckens, kann die Blockade hinter dem Duschablauf sitzen.",
+    preparation:
+      "Halten Sie Sieb und Ablauf zugänglich. Teilen Sie uns mit, ob eine bodengleiche Dusche, eine Rinne oder eine Duschwanne eingebaut ist.",
     faq: [
       {
-        question: "Wie oft sollte ich die Dusche reinigen lassen?",
+        question: "Muss ich die Duschrinne ausbauen?",
         answer:
-          "Bei normaler Nutzung reicht eine professionelle Reinigung bei Bedarf. Mit Haarsieb selten nötig.",
-      },
-      {
-        question: "Kann ich einen Abflussreiniger benutzen?",
-        answer:
-          "Wir raten davon ab. Chemie schädigt Rohre und Umwelt. Besser uns anrufen.",
-      },
-      {
-        question: "Was kostet die Duschreinigung?",
-        answer: "Die Kosten richten sich nach Ursache, Zugänglichkeit und tatsächlichem Aufwand.",
+          "Belassen Sie fest verbaute Teile an ihrem Platz. Welcher Zugang sich für die Reinigung eignet, kann vor Ort geprüft werden.",
       },
     ],
   },
-
   "bodenablauf-verstopft": {
-    slug: "bodenablauf-verstopft",
-    heroHeadline: "Bodenablauf verstopft?",
-    heroSubheadline: "Keller, Garage, Bad – wir machen den Ablauf frei.",
-    consequences: {
-      title: "Was passiert bei verstopftem Bodenablauf?",
-      items: [
-        "Wasser sammelt sich auf dem Boden",
-        "Bei Regen: Überschwemmungsgefahr im Keller",
-        "Rückstau aus der Kanalisation möglich",
-        "Schimmel durch stehende Feuchtigkeit",
-        "Schäden an Bodenbelag und Wänden",
-      ],
-      urgentWarning:
-        "Ein verstopfter Bodenablauf im Keller kann bei Starkregen zu Überschwemmung führen!",
-    },
-    whenSerious: {
-      title: "Warnsignale erkennen",
-      signs: [
-        "Wasser steht um den Bodenablauf",
-        "Abfluss gurgelt oder blubbert",
-        "Unangenehmer Geruch im Raum",
-        "Wasser läuft langsam ab",
-      ],
-      callImmediately: [
-        "Wasser drückt aus dem Bodenablauf",
-        "Abwassergeruch im Keller",
-        "Mehrere Bodenabläufe betroffen",
-        "Starkregen und kein Ablauf",
-      ],
-    },
-    causes: {
-      title: "Typische Ursachen",
-      common: [
-        { cause: "Laub und Schmutz", solution: "Reinigung + Gitter" },
-        { cause: "Haare (im Bad)", solution: "Spiralreinigung" },
-        { cause: "Sedimente und Sand", solution: "Hochdruck-Spülung" },
-        { cause: "Fett (in Küchen)", solution: "Fettlöser + Spülung" },
-        {
-          cause: "Defekter Geruchsverschluss",
-          solution: "Austausch des Siphons",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Erste Hilfe",
-      canTry: [
-        "Ablaufgitter entfernen und reinigen",
-        "Sichtbaren Schmutz entfernen",
-        "Mit viel Wasser durchspülen",
-        "Siphon (falls zugänglich) prüfen",
-      ],
-      dontDo: [
-        "NICHT in den Kanal einsteigen – Lebensgefahr!",
-        "KEINE Chemie in den Bodenablauf",
-        "NICHT ignorieren – kann schlimmer werden",
-      ],
-      callWhen:
-        "Wenn Reinigen des Gitters nicht hilft oder Wasser zurückdrückt.",
-    },
-    process: {
-      title: "So reinigen wir Bodenabläufe",
-      steps: [
-        {
-          step: 1,
-          title: "Diagnose",
-          description: "Wir prüfen Ablauf und Anbindung.",
-        },
-        {
-          step: 2,
-          title: "Faire Abrechnung",
-          description: "Sie erfahren den Preis vor der Arbeit.",
-        },
-        {
-          step: 3,
-          title: "Reinigung",
-          description: "Spirale oder Hochdruck je nach Bedarf.",
-        },
-        {
-          step: 4,
-          title: "Siphon",
-          description: "Geruchsverschluss prüfen und reinigen.",
-        },
-        {
-          step: 5,
-          title: "Test",
-          description: "Wassertest – muss schnell ablaufen.",
-        },
-      ],
-    },
+    title: "Rückstau am Bodenablauf beobachten",
+    body: "Steigt im Keller Wasser aus dem Ablauf, nutzen Sie angeschlossene Wasch- oder Spülmaschinen nicht weiter. Ein wiederholt trocken riechender Ablauf und ein tatsächlicher Rückstau haben unterschiedliche Ursachen.",
+    preparation:
+      "Teilen Sie uns mit, ob Wasser aus dem Ablauf drückt oder von außen zufließt. Betreten Sie überflutete Räume bei möglicher elektrischer Gefahr nicht.",
     faq: [
       {
-        question: "Warum stinkt der Bodenablauf?",
+        question: "Welche Angaben helfen bei einem Bodenablauf?",
         answer:
-          "Meist ist der Siphon ausgetrocknet oder verstopft. Regelmäßig Wasser nachgießen hilft.",
-      },
-      {
-        question: "Braucht der Keller einen Rückstauschutz?",
-        answer:
-          "In überschwemmungsgefährdeten Gebieten ja. Wir beraten Sie gerne.",
-      },
-      {
-        question: "Reinigen Sie auch in Tiefgaragen?",
-        answer:
-          "Ja, wir reinigen alle Arten von Bodenabläufen – Keller, Garage, Bad, Gewerbe.",
+          "Nennen Sie die Lage des Ablaufs, wann Sie die Störung bemerkt haben und welche anderen Abläufe betroffen sind. Wichtig ist auch, ob eine Rückstauklappe bekannt ist.",
       },
     ],
   },
-
   "waschbecken-verstopft": {
-    slug: "waschbecken-verstopft",
-    heroHeadline: "Waschbecken verstopft?",
-    heroSubheadline: "Schnelle Hilfe – das Wasser fließt wieder.",
-    consequences: {
-      title: "Was passiert bei verstopftem Waschbecken?",
-      items: [
-        "Wasser staut sich beim Händewaschen",
-        "Unangenehmer Geruch aus dem Abfluss",
-        "Nutzung des Waschbeckens eingeschränkt",
-        "Bakterien vermehren sich im stehenden Wasser",
-        "Verstopfung kann tiefer wandern",
-      ],
-      urgentWarning:
-        "Je länger Sie warten, desto weiter wandert die Verstopfung ins Rohrsystem.",
-    },
-    whenSerious: {
-      title: "Wann brauchen Sie Hilfe?",
-      signs: [
-        "Wasser läuft nur noch sehr langsam ab",
-        "Blubbergeräusche beim Ablaufen",
-        "Schlechter Geruch trotz Reinigung",
-        "Wasser steigt beim Wasserlassen",
-      ],
-      callImmediately: [
-        "Wasser läuft gar nicht mehr ab",
-        "Siphon-Reinigung hat nicht geholfen",
-        "Problem kommt nach kurzer Zeit wieder",
-        "Mehrere Abflüsse betroffen",
-      ],
-    },
-    causes: {
-      title: "Häufige Ursachen",
-      common: [
-        { cause: "Haare – besonders im Bad", solution: "Spiralreinigung" },
-        { cause: "Seife und Zahnpasta", solution: "Heißwasser-Spülung" },
-        {
-          cause: "Verstopfter Siphon",
-          solution: "Siphon reinigen/austauschen",
-        },
-        { cause: "Ablagerungen im Rohr", solution: "Professionelle Reinigung" },
-        {
-          cause: "Zu kleines Fallrohr (Altbau)",
-          solution: "Regelmäßige Wartung",
-        },
-      ],
-    },
-    diyTips: {
-      title: "Das können Sie selbst versuchen",
-      canTry: [
-        "Siphon abschrauben und reinigen",
-        "Pümpel bei leichten Verstopfungen",
-        "Heißes Wasser einwirken lassen",
-        "Haarsieb installieren",
-      ],
-      dontDo: [
-        "KEINE chemischen Reiniger",
-        "KEIN kochendes Wasser bei Kunststoffrohren",
-        "NICHT mit Draht stochern",
-      ],
-      callWhen: "Wenn Siphon-Reinigung und Pümpel nicht helfen.",
-    },
-    process: {
-      title: "So reinigen wir Ihr Waschbecken",
-      steps: [
-        {
-          step: 1,
-          title: "Diagnose",
-          description: "Siphon oder tiefere Verstopfung?",
-        },
-        {
-          step: 2,
-          title: "Faire Abrechnung",
-          description: "Sie wissen den Preis vor der Arbeit.",
-        },
-        {
-          step: 3,
-          title: "Reinigung",
-          description: "Spirale oder Hochdruck je nach Lage.",
-        },
-        {
-          step: 4,
-          title: "Siphon",
-          description: "Bei Bedarf Siphon reinigen oder tauschen.",
-        },
-        {
-          step: 5,
-          title: "Test",
-          description: "Wasser muss schnell ablaufen.",
-        },
-      ],
-    },
+    title: "Siphon und Anschlussleitung unterscheiden",
+    body: "Haare, Seife oder Fremdkörper können den Durchfluss bereits am Ventil oder im Siphon bremsen. Treten im benachbarten Ablauf ebenfalls Geräusche oder Rückstau auf, kann die Störung weiter in der Leitung liegen.",
+    preparation:
+      "Halten Sie den Unterschrank zugänglich. Erwähnen Sie beim Anruf, ob der Siphon bereits geöffnet oder ein chemisches Mittel eingefüllt wurde.",
     faq: [
       {
-        question: "Kann ich den Siphon selbst reinigen?",
+        question: "Wie wird nach der Reinigung geprüft?",
         answer:
-          "Ja, mit einer Schüssel darunter abschrauben, reinigen und wieder anschrauben. Wenn das nicht hilft, rufen Sie uns.",
-      },
-      {
-        question: "Warum riecht es aus dem Waschbecken?",
-        answer:
-          "Meist Ablagerungen im Siphon oder Rohr. Regelmäßig heißes Wasser durchlaufen lassen hilft vorbeugen.",
-      },
-      {
-        question: "Was kostet die Reinigung?",
-        answer: "Die Kosten richten sich nach Ursache, Zugänglichkeit und tatsächlichem Aufwand.",
+          "Bei laufendem Wasser lässt sich kontrollieren, ob das Becken abläuft und die zugänglichen Verbindungen dicht sind.",
       },
     ],
   },
 };
 
-// Helper function to get enhanced content
-export function getEnhancedServiceContent(
-  slug: string,
-): EnhancedServiceContent | null {
-  return enhancedServiceContent[slug] || null;
-}
-
-// Get all slugs that have enhanced content
-export function getEnhancedServiceSlugs(): string[] {
-  return Object.keys(enhancedServiceContent);
+export function getServiceGuide(slug: string): ServiceGuide | undefined {
+  return guides[slug];
 }
