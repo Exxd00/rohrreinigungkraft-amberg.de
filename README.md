@@ -8,7 +8,7 @@ Professionelle Rohrreinigung & Kanalreinigung in der Oberpfalz (Amberg-Region).
 
 Diese Seite ist auf **Amberg und Umgebung** (Oberpfalz) ausgerichtet. Tracking, Webhook und Analytics sind für dieses Projekt separat konfiguriert.
 
-Der Einzelunternehmer Michael Kraft hat seine Geschäftsanschrift in Nürnberg-Glockenhof. Für Einsätze in der Region Amberg gilt die unten angegebene Servicenummer. Termin, Anfahrtsbedingungen und Kosten werden vor der Beauftragung besprochen.
+Michael Kraft hat seine Geschäftsanschrift in Nürnberg-Glockenhof. Für Einsätze in der Region Amberg gilt die unten angegebene Servicenummer. Termin, Anfahrtsbedingungen und Kosten werden vor der Beauftragung besprochen.
 
 ### Hauptstädte
 
