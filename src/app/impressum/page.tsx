@@ -24,7 +24,7 @@ export default function ImpressumPage() {
           <h2 className="mb-2 text-xl font-bold">Anbieter und Geschäftsanschrift</h2>
           <address className="not-italic">
             {company.name}<br />
-            {company.legal.inhaber} (Einzelunternehmer)<br />
+            {company.legal.inhaber}<br />
             {company.address.street}<br />
             {company.address.zip} {company.address.city}<br />
             {company.address.country}
