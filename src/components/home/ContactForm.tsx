@@ -5,28 +5,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { company } from "@/data/company";
-import {
-  type CompressedImage,
-  compressImage,
-  formatFileSize,
-} from "@/lib/imageCompression";
 import { getCompleteTrackingData, trackCTAClick } from "@/lib/tracking";
-import { useAvailableTechnicians } from "@/lib/useAvailableTechnicians";
 import {
-  Camera,
   CheckCircle,
   Clock,
   Loader2,
   Phone,
   Send,
-  Upload,
-  Users,
-  X,
   Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 interface FormData {
   name: string;
@@ -35,8 +25,6 @@ interface FormData {
   service: string;
   message: string;
 }
-
-const MAX_IMAGES = 3;
 
 export default function ContactForm() {
   const router = useRouter();
@@ -51,13 +39,8 @@ export default function ContactForm() {
     service: "",
     message: "",
   });
-  const [wantsToUpload, setWantsToUpload] = useState(false);
-  const [images, setImages] = useState<CompressedImage[]>([]);
-  const [isCompressing, setIsCompressing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [website, setWebsite] = useState("");
-  const availableTechnicians = useAvailableTechnicians();
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -67,48 +50,8 @@ export default function ContactForm() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleImageUpload = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>) => {
-      const files = Array.from(e.target.files || []);
-      if (files.length === 0) return;
-
-      const remainingSlots = MAX_IMAGES - images.length;
-      const filesToProcess = files.slice(0, remainingSlots);
-
-      if (filesToProcess.length === 0) return;
-
-      setIsCompressing(true);
-
-      try {
-        const compressedImages: CompressedImage[] = [];
-        for (const file of filesToProcess) {
-          const compressed = await compressImage(file);
-          compressedImages.push(compressed);
-        }
-        setImages((prev) =>
-          [...prev, ...compressedImages].slice(0, MAX_IMAGES),
-        );
-      } catch (error) {
-        console.error("Error compressing images:", error);
-      } finally {
-        setIsCompressing(false);
-        e.target.value = "";
-      }
-    },
-    [images.length],
-  );
-
-  const removeImage = (index: number) => {
-    setImages(images.filter((_, i) => i !== index));
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!privacyAccepted) {
-      alert("Bitte akzeptieren Sie die Datenschutzerklärung.");
-      return;
-    }
 
     setIsSubmitting(true);
 
@@ -116,11 +59,6 @@ export default function ContactForm() {
     const trackingData = getCompleteTrackingData();
     const fingerprint = JSON.stringify({
       formData,
-      images: images.map((image) => ({
-        name: image.file.name,
-        size: image.compressedSize,
-        lastModified: image.file.lastModified,
-      })),
       website,
     });
     const eventId =
@@ -138,7 +76,6 @@ export default function ContactForm() {
         body: JSON.stringify({
           ...formData,
           email: "",
-          images: images.map((img) => img.dataUrl),
           // Include tracking data for Google Sheets
           gclid: trackingData.gclid,
           gbraid: trackingData.gbraid,
@@ -194,7 +131,7 @@ export default function ContactForm() {
     "Rohrreinigung",
     "Kanalreinigung",
     "Abflussreinigung",
-    "Notdienst 24/7",
+    "Notdienst",
     "Dusche verstopft",
     "Waschbecken verstopft",
     "Kamera-Inspektion",
@@ -211,33 +148,17 @@ export default function ContactForm() {
           <div className="grid lg:grid-cols-2 gap-3 lg:gap-8">
             {/* Form */}
             <div className="liquid-glass rounded-3xl p-5 md:p-6">
-              {/* Urgency Header */}
-              <div className="flex items-center justify-between mb-3 md:mb-4">
-                <div className="flex items-center gap-1.5 md:gap-2">
-                  <span className="relative flex h-2 w-2 md:h-3 md:w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/75 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 md:h-3 md:w-3 bg-primary"></span>
-                  </span>
-                  <span className="text-xs md:text-sm font-medium text-primary dark:text-[#3AB0FF]">
-                    {availableTechnicians} Fachkräfte verfügbar
-                  </span>
-                </div>
-                <div className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                  Letzter Einsatz: {company.urgency.lastServiceCity}
-                </div>
-              </div>
-
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-primary ring-1 ring-sky-200">
                   <Send className="h-5 w-5" />
                 </div>
                 <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
-                  Kostenlose Anfrage
+                  Rückruf für Amberg anfordern
                 </h2>
               </div>
               <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-4 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-primary" />
-                <span>Rückruf in {company.urgency.callbackTime} Minuten</span>
+                <span>Schildern Sie uns kurz, welcher Ablauf betroffen ist.</span>
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
@@ -358,137 +279,19 @@ export default function ContactForm() {
                   />
                 </div>
 
-                {/* Image Upload Toggle */}
-                <div className="space-y-2 md:space-y-3">
-                  <div className="flex items-center justify-between">
-                    <Label className="text-sm md:text-base font-medium flex items-center gap-2">
-                      <Camera className="w-4 h-4 text-gray-500" />
-                      Fotos hochladen?
-                    </Label>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setWantsToUpload(true)}
-                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                          wantsToUpload
-                            ? "bg-primary text-white"
-                            : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
-                        }`}
-                      >
-                        Ja
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWantsToUpload(false);
-                          setImages([]);
-                        }}
-                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                          !wantsToUpload
-                            ? "bg-gray-600 text-white"
-                            : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
-                        }`}
-                      >
-                        Nein
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Image Upload Section - Conditional */}
-                  {wantsToUpload && (
-                    <div className="space-y-2 md:space-y-3 animate-fade-in-up">
-                      <div className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg md:rounded-xl p-3 md:p-4 text-center hover:border-primary/50 transition-colors bg-gray-50/50 dark:bg-gray-800/50">
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          onChange={handleImageUpload}
-                          className="hidden"
-                          id="image-upload"
-                          disabled={
-                            images.length >= MAX_IMAGES || isCompressing
-                          }
-                        />
-                        <label
-                          htmlFor="image-upload"
-                          className={`cursor-pointer flex flex-col items-center ${images.length >= MAX_IMAGES ? "opacity-50 cursor-not-allowed" : ""}`}
-                        >
-                          {isCompressing ? (
-                            <Loader2 className="w-6 h-6 md:w-8 md:h-8 text-primary animate-spin mb-2" />
-                          ) : (
-                            <Upload className="w-6 h-6 md:w-8 md:h-8 text-gray-400 mb-2" />
-                          )}
-                          <span className="text-sm md:text-base text-gray-600 dark:text-gray-400">
-                            {isCompressing
-                              ? "Komprimieren..."
-                              : "Klicken zum Hochladen"}
-                          </span>
-                          <span className="text-xs md:text-sm text-gray-500 mt-1">
-                            Max. {MAX_IMAGES} Bilder
-                          </span>
-                        </label>
-                      </div>
-
-                      {/* Image previews */}
-                      {images.length > 0 && (
-                        <div className="grid grid-cols-3 gap-2 md:gap-3">
-                          {images.map((image, index) => (
-                            <div
-                              key={index}
-                              className="relative group aspect-square"
-                            >
-                              <img
-                                src={image.dataUrl}
-                                alt={`Upload ${index + 1}`}
-                                className="w-full h-full object-cover rounded-lg md:rounded-xl border border-gray-200 dark:border-gray-700"
-                              />
-                              <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-1 rounded-b-lg md:rounded-b-xl text-center">
-                                {formatFileSize(image.compressedSize)}
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => removeImage(index)}
-                                className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-red-600 transition-colors"
-                                aria-label="Bild entfernen"
-                              >
-                                <X className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* Privacy Consent Checkbox */}
-                <div className="flex items-start gap-2 md:gap-3">
-                  <input
-                    type="checkbox"
-                    id="privacy"
-                    checked={privacyAccepted}
-                    onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    className="mt-1 w-4 h-4 md:w-5 md:h-5 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer"
-                    required
-                  />
-                  <label
-                    htmlFor="privacy"
-                    className="text-xs md:text-sm text-gray-600 dark:text-gray-400 cursor-pointer leading-relaxed"
-                  >
-                    Ich akzeptiere die{" "}
+                <p className="text-xs leading-relaxed text-gray-600 dark:text-gray-400 md:text-sm">
+                    Wir verwenden Ihre Angaben zur Bearbeitung Ihrer Anfrage. Einzelheiten finden Sie in der{" "}
                     <Link
                       href="/datenschutz"
                       className="text-primary underline hover:no-underline"
                     >
                       Datenschutzerklärung
-                    </Link>{" "}
-                    und bin mit der Verarbeitung meiner Daten einverstanden. *
-                  </label>
-                </div>
+                    </Link>.
+                </p>
 
                 <Button
                   type="submit"
-                  disabled={isSubmitting || isCompressing || !privacyAccepted}
+                  disabled={isSubmitting}
                   className="w-full h-12 md:h-14 gradient-primary text-white text-base md:text-lg font-semibold rounded-lg md:rounded-xl btn-shimmer disabled:opacity-50"
                   onClick={() =>
                     trackCTAClick("contact_form_submit", "contact_form")
@@ -502,7 +305,7 @@ export default function ContactForm() {
                   ) : (
                     <span className="flex items-center gap-2">
                       <Send className="w-4 h-4 md:w-5 md:h-5" />
-                      Kostenlos anfragen
+                      Anfrage senden
                     </span>
                   )}
                 </Button>
@@ -516,7 +319,7 @@ export default function ContactForm() {
                 <div className="flex items-center gap-2 mb-2 md:mb-3">
                   <Clock className="w-5 h-5" />
                   <span className="text-base md:text-lg font-bold">
-                    Anfahrt in {company.urgency.responseTime} Min
+                    Termin telefonisch abstimmen
                   </span>
                 </div>
                 <a
@@ -537,7 +340,7 @@ export default function ContactForm() {
                   </div>
                 </a>
                 <p className="text-xs md:text-sm opacity-80 text-center">
-                  24/7 erreichbar – auch an Sonn- und Feiertagen
+                  Einsatzgebiet Amberg und Umgebung
                 </p>
               </div>
 
@@ -545,7 +348,7 @@ export default function ContactForm() {
               <div className="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl p-3 md:p-4 border border-gray-100 dark:border-gray-700">
                 <h4 className="font-bold text-gray-900 dark:text-white mb-2 md:mb-3 flex items-center gap-2 text-sm md:text-base">
                   <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                  100% Kostenlose Beratung
+                  Kosten vor dem Auftrag
                 </h4>
 
                 {/* Trust Messages */}
@@ -553,8 +356,7 @@ export default function ContactForm() {
                   <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                     <CheckCircle className="w-4 h-4 text-primary shrink-0" />
                     <span>
-                      Diagnose vor Ort{" "}
-                      <strong className="text-primary">kostenlos</strong>
+                      Zweck und Kosten einer Diagnose vorab besprechen
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
@@ -575,7 +377,7 @@ export default function ContactForm() {
                       Rohrreinigung
                     </p>
                     <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.rohrreinigung.from}€
+                      ab {company.pricing.services.rohrreinigung.from} €
                     </p>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
@@ -583,23 +385,15 @@ export default function ContactForm() {
                       Toilette
                     </p>
                     <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.toiletteVerstopft.from}€
+                      ab {company.pricing.services.toiletteVerstopft.from} €
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Trust Indicators */}
-              <div className="flex items-center justify-center gap-4 md:gap-6 text-xs md:text-sm text-gray-600 dark:text-gray-400">
-                <div className="flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-primary" />
-                  <span>{company.stats.projectsCompleted} Kunden</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-primary" />
-                  <span>{company.stats.satisfactionRate} zufrieden</span>
-                </div>
-              </div>
+              <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+                Startpreise inkl. gesetzlicher MwSt. <Link href="/preise" className="underline">Alle Preise und Bedingungen</Link>
+              </p>
             </div>
           </div>
         </div>

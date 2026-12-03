@@ -8,7 +8,7 @@ Professionelle Rohrreinigung & Kanalreinigung in der Oberpfalz (Amberg-Region).
 
 Diese Seite ist auf **Amberg und Umgebung** (Oberpfalz) ausgerichtet. Tracking, Webhook und Analytics sind für dieses Projekt separat konfiguriert.
 
-Firmensitz und rechtliche Angaben bleiben die echten Angaben aus Nürnberg-Glockenhof. Für die Amberg-Region gilt laut bestätigter Einsatzplanung eine übliche Ankunftszeit von 20–40 Minuten; die konkrete Zeit wird abhängig von Verkehr und Einsatzlage am Telefon bestätigt.
+Der Einzelunternehmer Michael Kraft hat seine Geschäftsanschrift in Nürnberg-Glockenhof. Für Einsätze in der Region Amberg gilt die unten angegebene Servicenummer. Termin, Anfahrtsbedingungen und Kosten werden vor der Beauftragung besprochen.
 
 ### Hauptstädte
 

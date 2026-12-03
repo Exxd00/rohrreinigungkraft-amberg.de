@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, Sparkles } from "lucide-react";
+import { Phone, CheckCircle, ArrowRight } from "lucide-react";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
 
@@ -49,7 +49,7 @@ export default function PricingPreview() {
                 Transparente Kostenstruktur
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Faire Abrechnung nach Art, Technik und tatsächlichem Aufwand
+                Startpreise für Amberg inklusive gesetzlicher MwSt. Anfahrt und Umfang klären wir vor dem Auftrag.
               </p>
             </div>
 
@@ -65,17 +65,11 @@ export default function PricingPreview() {
                       : "hover:!border-primary/50"
                   }`}
                 >
-                  {item.popular && (
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-primary text-white text-xs font-semibold rounded-full flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" />
-                      Häufig
-                    </span>
-                  )}
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
                     {item.service}
                   </p>
                   <p className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
-                    ab {item.price}€
+                    ab {item.price} €
                   </p>
                 </button>
               ))}

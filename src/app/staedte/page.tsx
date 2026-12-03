@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Filter, MapPin, ArrowRight, Phone } from "lucide-react";
+import { Search, Filter, ArrowRight, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,8 +35,8 @@ export default function StaedtePage() {
               Unsere <span className="text-gradient">Einsatzgebiete</span>
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300">
-              Rohrreinigung in der Oberpfalz – Amberg und Umkreis von 60 km.
-              Finden Sie Ihren Standort!
+              Suchen Sie nach Ihrer Stadt oder Gemeinde im Raum Amberg.
+              Für Ihre Einsatzadresse klären wir Termin und Anfahrt am Telefon.
             </p>
           </div>
         </div>
@@ -51,6 +51,7 @@ export default function StaedtePage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <Input
                 type="text"
+                aria-label="Stadt oder Gemeinde suchen"
                 placeholder="Stadt suchen..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -104,14 +105,11 @@ export default function StaedtePage() {
                 >
                   <div className="flex flex-col gap-1 sm:gap-2 mb-2 sm:mb-3">
                     <Badge variant="outline" className="self-start text-xs">
-                      {city.distance === 0 ? "Hauptsitz" : city.region}
+                      {city.region}
                     </Badge>
                     <h2 className="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors line-clamp-1">
                       {city.name}
                     </h2>
-                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 line-clamp-1">
-                      {city.region}
-                    </p>
                   </div>
                   <div className="flex items-center text-primary text-xs sm:text-sm font-medium">
                     <span className="hidden sm:inline">Rohrreinigung</span>
@@ -149,8 +147,7 @@ export default function StaedtePage() {
               Ihre Stadt nicht gefunden?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Wir sind in der gesamten Amberg-Region (60 km Umkreis von Amberg)
-              tätig. Rufen Sie uns an - wir kommen auch zu Ihnen!
+              Nennen Sie uns Ihren Ort und die Postleitzahl. Wir prüfen, ob wir den Einsatz an Ihrer Adresse übernehmen können.
             </p>
             <Button
               asChild

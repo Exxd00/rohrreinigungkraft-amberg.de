@@ -131,7 +131,7 @@ export default function ArbeitenPage() {
               Interesse an unseren Leistungen?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Kontaktieren Sie uns für eine kostenlose Beratung!
+              Fragen Sie an, welche Untersuchung oder Reinigung für Ihre Leitung infrage kommt.
             </p>
             <Button
               asChild

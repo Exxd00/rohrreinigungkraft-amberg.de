@@ -18,7 +18,7 @@ export default function HowItWorks() {
             So einfach geht&apos;s
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            In nur 3 Schritten zur schnellen Lösung Ihres Rohrproblems
+            Vom ersten Anruf bis zum Einsatz vor Ort
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export default function HowItWorks() {
 
             {/* Always horizontal grid - 3 cols */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-8">
-              {howItWorks.map((step, index) => {
+              {howItWorks.map((step) => {
                 const Icon = iconMap[step.icon] || Phone;
                 return (
                   <div key={step.step} className="relative text-center group">

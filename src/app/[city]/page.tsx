@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { cities, getCityBySlug, getAllCitySlugs } from "@/data/cities";
 import { getMainServices } from "@/data/services";
 import { company } from "@/data/company";
-import { getEnhancedCityContent } from "@/data/cityContent";
+import { getCityArrivalNote } from "@/data/cityContent";
+import { formatServicePrice } from "@/data/service-pricing";
 import CityPageContent from "@/components/city/CityPageContent";
 
 interface CityPageProps {
@@ -28,16 +29,13 @@ export async function generateMetadata({
     };
   }
 
+  const title = `Rohrreinigung in ${city.name} – Preise und Termin`;
+  const description = `Rohrreinigung in ${city.name} ${formatServicePrice("rohrreinigung")}. Einsatz und Anfahrt über die Nummer für Amberg klären: ${company.contact.phoneDisplay}.`;
   return {
-    title: `Rohrreinigung ${city.name} | 24/7 Notdienst ab ${company.pricing.services.rohrreinigung.from}€ | Rohrreinigung Kraft`,
-    description: `Rohrreinigung in ${city.name} ✓ ${company.urgency.responseTime} Min Anfahrt ✓ 24/7 Notdienst ✓ Ab ${company.pricing.services.rohrreinigung.from}€ ✓ Rückruf in ${company.urgency.callbackTime} Min. Jetzt anrufen: ${company.contact.phoneDisplay}`,
-    alternates: {
-      canonical: `/${city.slug}`,
-    },
-    openGraph: {
-      title: `Rohrreinigung ${city.name} | Rohrreinigung Kraft`,
-      description: `Ihr Experte für Rohrreinigung & Kanalreinigung in ${city.name}. 24/7 Notdienst verfügbar.`,
-    },
+    title,
+    description,
+    alternates: { canonical: `/${city.slug}` },
+    openGraph: { title, description, url: `/${city.slug}` },
   };
 }
 
@@ -54,94 +52,32 @@ export default async function CityPage({ params }: CityPageProps) {
     .filter((c) => c.slug !== city.slug && c.region === city.region)
     .slice(0, 6);
 
-  // JSON-LD Schema - Enhanced for Local SEO
+  const url = `${company.seo.domain}/${city.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `https://rohrreinigungkraft-amberg.de/${city.slug}`,
-    name: `Rohrreinigung ${city.name}`,
-    description: `Professionelle Rohrreinigung und Kanalreinigung in ${city.name}. 24/7 Notdienst, realistische Anfahrtszeit am Telefon und faire Abrechnung nach tatsächlichem Aufwand.`,
-    url: `https://rohrreinigungkraft-amberg.de/${city.slug}`,
-    provider: {
-      "@type": "Plumber",
-      "@id": "https://rohrreinigungkraft-amberg.de/#organization",
-      name: company.name,
-      telephone: company.contact.phone,
-      email: company.contact.email,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Ehemannstr. 9",
-        addressLocality: "Nürnberg",
-        postalCode: "90478",
-        addressRegion: "Bayern",
-        addressCountry: "DE",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 49.4521,
-        longitude: 11.0767,
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5.0",
-        bestRating: "5",
-        worstRating: "1",
-        ratingCount: "129",
-      },
-      priceRange: "€€",
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "00:00",
-        closes: "23:59",
-      },
-    },
+    "@id": `${url}#service`,
+    url,
+    name: `Rohrreinigung in ${city.name}`,
+    provider: { "@id": `${company.seo.domain}/#organization` },
     areaServed: {
-      "@type": "City",
+      "@type": "Place",
       name: city.name,
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Oberpfalz",
-      },
+      containedInPlace: { "@type": "AdministrativeArea", name: city.region },
     },
-    serviceType: [
-      "Rohrreinigung",
-      "Kanalreinigung",
-      "Abflussreinigung",
-      "Notdienst",
-    ],
+    serviceType: "Rohrreinigung",
     offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "EUR",
-      lowPrice: "69",
-      highPrice: "299",
-      offerCount: "6",
-    },
-    hoursAvailable: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "00:00",
-      closes: "23:59",
+      "@type": "Offer",
+      description: formatServicePrice("rohrreinigung"),
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: company.pricing.services.rohrreinigung.from,
+        priceCurrency: "EUR",
+        valueAddedTaxIncluded: true,
+      },
     },
   };
-
-  const enhancedContent = getEnhancedCityContent(citySlug);
+  const arrivalNote = getCityArrivalNote(citySlug);
 
   return (
     <>
@@ -153,7 +89,7 @@ export default async function CityPage({ params }: CityPageProps) {
         city={city}
         mainServices={mainServices}
         nearbyCities={nearbyCities}
-        enhancedContent={enhancedContent}
+        arrivalNote={arrivalNote}
       />
     </>
   );

@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   CheckCircle,
-  Star,
   MapPin,
   Shield,
   Clock,
@@ -14,11 +13,9 @@ import {
 } from "lucide-react";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
-import { useAvailableTechnicians } from "@/lib/useAvailableTechnicians";
 
 export default function HeroSection() {
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
-  const availableTechnicians = useAvailableTechnicians();
 
   return (
     <>
@@ -47,43 +44,13 @@ export default function HeroSection() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
-            {/* Availability Badge */}
-            <div className="flex justify-center mb-4">
-              <div className="liquid-glass inline-flex items-center gap-2 px-4 py-2 rounded-full">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                  {availableTechnicians} Techniker jetzt verfügbar
-                </span>
-              </div>
-            </div>
-
             {/* MAIN HEADLINE - Differentiating */}
             <div className="text-center mb-6">
-              {/* Location Badge - Prominent Amberg */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 mb-4 bg-sky-50/90 dark:bg-white/5 border border-sky-200 dark:border-sky-400/20 rounded-full shadow-sm">
-                <MapPin className="w-4 h-4 text-primary" />
-                <span className="text-sm md:text-base font-semibold text-slate-700 dark:text-slate-100">
-                  Rohrreinigung <span className="text-primary">Amberg</span> &
-                  Oberpfalz
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-                <span className="text-slate-900 dark:text-white">
-                  Ihr Abfluss wieder frei.
-                  <br />
-                </span>
-                <span className="text-gradient">Ihr Alltag</span>
-                <span className="text-slate-900 dark:text-white">
-                  {" "}
-                  läuft weiter.
-                </span>
+              <h1 className="text-3xl font-black leading-tight text-slate-900 dark:text-white sm:text-4xl md:text-5xl lg:text-6xl">
+                Rohrreinigung in <span className="text-gradient">Amberg</span>
               </h1>
-              <p className="text-lg md:text-2xl text-slate-700 dark:text-slate-200 font-semibold mb-2">
-                Schnelle Hilfe für Ihr Zuhause in Amberg und der Oberpfalz.
+              <p className="my-4 text-lg font-semibold text-slate-700 dark:text-slate-200 md:text-2xl">
+                Hilfe bei verstopften Abflüssen, Toiletten und Kanälen in der Oberpfalz.
               </p>
               <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
                 Wir beurteilen die Situation vor Ort, wählen die passende
@@ -109,7 +76,7 @@ export default function HeroSection() {
               <div className="liquid-glass flex flex-col md:flex-row items-center gap-1.5 md:gap-2 rounded-2xl px-2 py-3 text-slate-700 dark:text-slate-200">
                 <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
                 <span className="text-xs md:text-sm font-medium">
-                  Schnelle Ausführung
+                  Termin nach Absprache
                 </span>
               </div>
             </div>
@@ -125,7 +92,7 @@ export default function HeroSection() {
                 </div>
                 <div className="relative z-10 text-left">
                   <p className="text-white/80 text-sm font-medium">
-                    Jetzt kostenlos anrufen
+                    Amberg anrufen
                   </p>
                   <p className="text-white text-2xl md:text-3xl font-black tracking-tight">
                     {company.contact.phoneDisplay}
@@ -137,7 +104,7 @@ export default function HeroSection() {
               <Link href="/kontakt" className="block mt-3">
                 <div className="liquid-glass w-full h-12 text-sky-800 dark:text-sky-200 font-semibold rounded-xl flex items-center justify-center gap-2 text-sm hover:border-sky-400 transition-colors">
                   <Zap className="w-4 h-4 text-primary" />
-                  Rückruf in 5 Minuten anfordern
+                  Rückruf anfordern
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </Link>
@@ -145,22 +112,6 @@ export default function HeroSection() {
 
             {/* TRUST INDICATORS */}
             <div className="liquid-glass grid gap-3 rounded-2xl p-4 md:flex md:flex-wrap md:items-center md:justify-center md:gap-8 md:bg-transparent md:border-0 md:shadow-none md:backdrop-blur-none mb-8">
-              <div className="flex items-center gap-2">
-                <div className="flex">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      className="w-4 h-4 md:w-5 md:h-5 fill-amber-400 text-amber-400"
-                    />
-                  ))}
-                </div>
-                <span className="text-slate-800 dark:text-white font-semibold text-sm md:text-base">
-                  {company.rating.displayText}
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 text-xs md:text-sm">
-                  ({company.rating.reviewCount} Bewertungen)
-                </span>
-              </div>
               <div className="flex items-start gap-2 text-slate-600 dark:text-slate-300">
                 <MapPin className="w-4 h-4 text-primary" />
                 <span className="text-sm">
@@ -170,7 +121,7 @@ export default function HeroSection() {
               <div className="flex items-center gap-2 border-t border-sky-100 dark:border-white/10 pt-3 md:border-0 md:pt-0">
                 <Clock className="w-4 h-4 text-amber-400" />
                 <span className="text-slate-600 dark:text-slate-300 text-sm">
-                  In {company.urgency.responseTime} Min vor Ort
+                  Ankunftszeit am Telefon erfragen
                 </span>
               </div>
             </div>

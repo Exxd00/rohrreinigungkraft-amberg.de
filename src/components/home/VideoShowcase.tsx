@@ -101,9 +101,7 @@ export default function VideoShowcase() {
               Sehen Sie uns <span className="text-primary">bei der Arbeit</span>
             </h2>
             <p className="text-gray-300 md:text-lg">
-              Keine Stockfotos. Echte Aufnahmen aus unseren Rohr- und
-              Kanaleinsätzen – inklusive Live-Kamerabefahrung direkt aus der
-              Leitung.
+              Die Aufnahmen zeigen Ablagerungen in einer Leitung, die Reinigung und den Blick durch eine Inspektionskamera.
             </p>
           </div>
 
@@ -120,6 +118,7 @@ export default function VideoShowcase() {
               <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">
                 <YouTubeFacade
                   videoId="VTKZqTzQyjs"
+                  poster="/videos/rohrreinigung-vorher-poster.jpg"
                   title="Rohrreinigung – Vorher"
                 />
               </div>
@@ -143,6 +142,7 @@ export default function VideoShowcase() {
               <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">
                 <YouTubeFacade
                   videoId="mmDZeTvNOJo"
+                  poster="/videos/rohrreinigung-nachher-poster.jpg"
                   title="Rohrreinigung – Nachher"
                 />
               </div>
@@ -196,7 +196,7 @@ export default function VideoShowcase() {
                     {/* REC badge */}
                     <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold tracking-wide pointer-events-none">
                       <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                      REC · Live-Kamerabefahrung
+                      Aufzeichnung · Kamerabefahrung
                     </div>
                     {/* Duration */}
                     <div className="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-sm text-white text-xs font-mono pointer-events-none">
@@ -277,8 +277,7 @@ export default function VideoShowcase() {
           {/* CTA */}
           <div className="text-center mt-12 md:mt-16">
             <p className="text-gray-300 mb-5">
-              Ihr Rohr macht Probleme? Wir zeigen Ihnen per Kamera, was wirklich
-              los ist.
+              Bei wiederholtem Rückstau kann eine Kamerabefahrung helfen, die Ursache zu finden. Zweck und Kosten besprechen wir vor der Beauftragung.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button

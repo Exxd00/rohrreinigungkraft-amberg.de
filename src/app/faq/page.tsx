@@ -12,350 +12,42 @@ import {
   Building2,
   MapPin,
   ChevronDown,
-  Search,
-  CheckCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
+import { allFAQ } from "@/data/faq-database";
+
+const title = "Häufige Fragen zur Rohrreinigung in Amberg";
+const description =
+  "Antworten zu Amberger Startpreisen, Anfahrt, Kamerainspektion und Notdienst. So prüfen Sie einen Termin oder eine Rechnung über die offizielle Rufnummer.";
 
 export const metadata: Metadata = {
-  title: "FAQ Rohrreinigung | Häufige Fragen zu Preisen, Ablauf & Notdienst",
-  description:
-    "Alle Antworten zu Rohrreinigung: Was kostet es? Wie lange dauert es? Wann brauche ich einen Notdienst? ✓ Ehrliche Antworten ✓ Keine Verkaufsfloskeln",
+  title,
+  description,
+  openGraph: { title, description, url: "/faq" },
   alternates: {
     canonical: "/faq",
   },
 };
 
-// FAQ Categories with questions
 const faqCategories = [
-  {
-    id: "kosten",
-    title: "Kosten & Preise",
-    icon: Euro,
-    color: "emerald",
-    questions: [
-      {
-        question: "Was kostet eine Rohrreinigung?",
-        answer:
-          "Die Kosten hängen von Art und Tiefe der Verstopfung, der Zugänglichkeit und der benötigten Technik ab. Vor Ort beurteilen wir die Ursache fachgerecht und rechnen die tatsächlich erforderliche Leistung nachvollziehbar ab.",
-        shortAnswer:
-          "Die Kosten richten sich nach Ursache, Technik und tatsächlichem Arbeitsaufwand.",
-      },
-      {
-        question: "Wie wird der Aufwand festgestellt?",
-        answer:
-          "Unser Techniker beurteilt Ursache, Zugänglichkeit und benötigte Technik direkt vor Ort. Diese fachgerechte Einschätzung ist Teil des Einsatzes und ermöglicht eine gezielte, effiziente Ausführung.",
-        shortAnswer:
-          "Die Einschätzung vor Ort ist Teil des beauftragten Einsatzes.",
-      },
-      {
-        question: "Gibt es versteckte Kosten?",
-        answer:
-          "Wir rechnen nachvollziehbar nach den tatsächlich erforderlichen Arbeiten, der eingesetzten Technik und dem Material ab. Die einzelnen Leistungen werden transparent dargestellt.",
-        shortAnswer: "Die Rechnung weist die tatsächlich erbrachten Leistungen nachvollziehbar aus.",
-      },
-      {
-        question: "Warum gibt es keine fixen Preise auf der Website?",
-        answer:
-          "Weil jede Verstopfung anders ist. Eine Toilette mit Feuchttuch-Problem ist in 15 Minuten gelöst. Eine Wurzelverstopfung im Hauptkanal braucht Spezialequipment und 2 Stunden. Einen pauschalen Preis zu nennen wäre entweder unfair für Sie (zu teuer bei einfachen Fällen) oder unrealistisch für uns.",
-        shortAnswer:
-          "Jede Verstopfung ist anders. Pauschale Preise wären entweder zu teuer oder unrealistisch.",
-      },
-      {
-        question: "Was kostet der Notdienst nachts?",
-        answer:
-          "Die Grundpreise bleiben gleich. Nachts (22-6 Uhr) kommt ein Zuschlag von 40€ dazu. Wochenende/Feiertag: +30€. Abends (18-22 Uhr): +20€. Diese Zuschläge werden VORHER am Telefon kommuniziert, bevor wir losfahren.",
-        shortAnswer:
-          "Nachts +40€, Wochenende +30€, Abend +20€. Wird immer vorher am Telefon genannt.",
-      },
-      {
-        question: "Kostet die Anfahrt extra?",
-        answer:
-          "Für die gesamte Amberg-Region berechnen wir pauschal 25€ Anfahrt – das sagen wir Ihnen am Telefon, bevor wir kommen.",
-        shortAnswer:
-          "25€ Anfahrtspauschale, immer vorher am Telefon kommuniziert.",
-      },
-      {
-        question: "Wie kann ich bezahlen?",
-        answer:
-          "Bar, EC-Karte, Kreditkarte oder auf Rechnung. Für Geschäftskunden und Hausverwaltungen bieten wir auch Sammelrechnungen an.",
-        shortAnswer:
-          "Bar, EC, Kreditkarte oder Rechnung. Für B2B: Sammelrechnung möglich.",
-      },
-      {
-        question: "Was kostet eine Kamera-Inspektion?",
-        answer:
-          "Eine TV-Kamerainspektion mit HD-Dokumentation kostet ab 149€ pauschal. Inklusive Foto-/Videomaterial und schriftlichem Befundbericht.",
-        shortAnswer:
-          "Ab 149€ pauschal inklusive HD-Dokumentation und Befundbericht.",
-      },
-    ],
-  },
-  {
-    id: "ablauf",
-    title: "Ablauf & Dauer",
-    icon: Clock,
-    color: "primary",
-    questions: [
-      {
-        question: "Wie schnell können Sie da sein?",
-        answer:
-          "In Amberg und der Region sind wir meist innerhalb von 20-40 Minuten bei Ihnen. Wir geben Ihnen am Telefon eine realistische Zeitangabe.",
-        shortAnswer: "Meist 20-40 Minuten in Amberg und der Region.",
-      },
-      {
-        question: "Wie läuft ein Einsatz ab?",
-        answer:
-          "1) Sie rufen an und schildern das Problem. 2) Wir planen die Anfahrt. 3) Vor Ort beurteilen wir Ursache und Umfang. 4) Wir führen die erforderlichen Arbeiten fachgerecht aus. 5) Nach Funktionsprüfung und Dokumentation erhalten Sie die Rechnung.",
-        shortAnswer:
-          "Anruf → Anfahrt → fachgerechte Einschätzung → Ausführung → Funktionsprüfung → Rechnung.",
-      },
-      {
-        question: "Wie lange dauert eine Rohrreinigung?",
-        answer:
-          "Eine einfache Verstopfung (Toilette, Waschbecken) ist meist in 15-30 Minuten erledigt. Komplexere Fälle (Hauptleitung, Wurzeleinwuchs) können 1-2 Stunden dauern. Wir sagen Ihnen vor Arbeitsbeginn, wie lange es ungefähr dauert.",
-        shortAnswer:
-          "Einfache Fälle: 15-30 Min. Komplex: 1-2 Stunden. Zeitschätzung vor Arbeitsbeginn.",
-      },
-      {
-        question: "Muss ich zu Hause sein?",
-        answer:
-          "Ja, normalerweise schon. Sie müssen uns Zugang gewähren und der Diagnose/Preisnennung zustimmen. Bei Hausverwaltungen können wir mit dem Hausmeister oder Mieter arbeiten.",
-        shortAnswer:
-          "Ja, für Zugang und Freigabe. Bei HV: Hausmeister oder Mieter möglich.",
-      },
-      {
-        question:
-          "Was passiert, wenn das Problem komplizierter ist als gedacht?",
-        answer:
-          "Wenn sich während der Arbeit ein größerer Umfang zeigt, erklärt der Techniker die Ursache und dokumentiert die zusätzlich erforderlichen Maßnahmen nachvollziehbar.",
-        shortAnswer:
-          "Zusätzlicher Aufwand wird erklärt und nachvollziehbar dokumentiert.",
-      },
-    ],
-  },
-  {
-    id: "notfall",
-    title: "Notfälle & Dringlichkeit",
-    icon: AlertTriangle,
-    color: "red",
-    questions: [
-      {
-        question: "Wann ist eine Verstopfung ein Notfall?",
-        answer:
-          "Ein Notfall liegt vor, wenn: 1) Wasser austritt und Schäden drohen, 2) Die einzige Toilette im Haushalt nicht nutzbar ist, 3) Abwasser zurückdrückt, 4) Geruch auf Kanalgase hindeutet. Bei diesen Situationen sollten Sie sofort anrufen.",
-        shortAnswer:
-          "Bei Wasseraustritt, unbenutzbar Toilette, Abwasser-Rückstau oder Gasgeruch: Sofort anrufen.",
-      },
-      {
-        question: "Was soll ich tun, bis der Techniker kommt?",
-        answer:
-          "1) Drehen Sie den Hauptwasserhahn ab (bei drohendem Überlauf). 2) Benutzen Sie den betroffenen Abfluss nicht weiter. 3) Legen Sie Handtücher aus, um Wasserschäden zu minimieren. 4) Öffnen Sie Fenster bei Geruch.",
-        shortAnswer:
-          "Wasser abstellen, Abfluss nicht benutzen, Handtücher auslegen, bei Geruch lüften.",
-      },
-      {
-        question: "Arbeiten Sie auch nachts und am Wochenende?",
-        answer:
-          "Ja, unser 24/7 Notdienst ist rund um die Uhr erreichbar – auch um 3 Uhr nachts und an Feiertagen. Die Zuschläge werden transparent am Telefon kommuniziert.",
-        shortAnswer:
-          "Ja, 24/7. Auch nachts, Wochenende, Feiertage. Zuschläge werden vorher genannt.",
-      },
-      {
-        question: "Kann ich morgen anrufen, wenn es nicht so dringend ist?",
-        answer:
-          "Natürlich. Wenn keine akute Gefahr besteht (kein Überlauf, Toilette noch nutzbar), können Sie auch tagsüber anrufen. Dann entfallen die Notdienst-Zuschläge.",
-        shortAnswer:
-          "Ja, wenn kein Überlauf droht. Tagsüber entfallen die Notdienst-Zuschläge.",
-      },
-      {
-        question: "Übernimmt die Versicherung die Kosten?",
-        answer:
-          "Das hängt von Ihrer Versicherung ab. Wir erstellen auf Wunsch eine detaillierte Dokumentation mit Fotos und Bericht, die Sie bei Ihrer Versicherung einreichen können.",
-        shortAnswer:
-          "Abhängig von Ihrer Police. Wir liefern Dokumentation für Versicherungsansprüche.",
-      },
-    ],
-  },
-  {
-    id: "technik",
-    title: "Technik & Methoden",
-    icon: Wrench,
-    color: "blue",
-    questions: [
-      {
-        question: "Welche Reinigungsmethoden verwenden Sie?",
-        answer:
-          "Wir nutzen: 1) Mechanische Reinigung (Spirale) für Standard-Verstopfungen, 2) Hochdruck-Spülung (bis 200 bar) für hartnäckige Ablagerungen, 3) TV-Kamera für Diagnose und Inspektion. Die Methode wählen wir je nach Problem.",
-        shortAnswer:
-          "Spirale, Hochdruck (bis 200 bar), TV-Kamera. Methode je nach Problem.",
-      },
-      {
-        question: "Was ist eine TV-Kamera-Inspektion?",
-        answer:
-          "Eine Kamera auf einem flexiblen Kabel wird ins Rohr eingeführt. So können wir das Problem sehen – Wurzeln, Risse, Ablagerungen, Fremdkörper. Sie bekommen ein Video und Fotos zur Dokumentation.",
-        shortAnswer:
-          "Kamera im Rohr zeigt das Problem. Sie erhalten Video + Fotos als Dokumentation.",
-      },
-      {
-        question: "Kann eine Hochdruckspülung meine Rohre beschädigen?",
-        answer:
-          "Nein, wenn sie professionell durchgeführt wird. Wir passen den Druck an den Rohrzustand an. Bei sehr alten oder beschädigten Rohren verwenden wir niedrigere Drücke oder alternative Methoden.",
-        shortAnswer:
-          "Nein, wir passen den Druck an. Bei alten Rohren: schonende Alternativen.",
-      },
-      {
-        question: "Funktioniert das bei allen Rohrtypen?",
-        answer:
-          "Ja, unsere Technik funktioniert bei Kunststoff, Gusseisen, Steinzeug und anderen Materialien. Der Techniker wählt die passende Methode für Ihr Rohrsystem.",
-        shortAnswer:
-          "Ja, bei allen Materialien: Kunststoff, Guss, Steinzeug etc.",
-      },
-    ],
-  },
-  {
-    id: "probleme",
-    title: "Typische Probleme",
-    icon: HelpCircle,
-    color: "amber",
-    questions: [
-      {
-        question: "Was verursacht eine verstopfte Toilette?",
-        answer:
-          "Die häufigsten Ursachen: 1) Zu viel Toilettenpapier, 2) Feuchttücher (auch 'spülbare' verstopfen!), 3) Hygieneartikel, 4) Fremdkörper (Kinderspielzeug). Tipp: Nur Toilettenpapier und menschliche Ausscheidungen gehören ins WC.",
-        shortAnswer:
-          "Zu viel Papier, Feuchttücher, Hygieneartikel, Fremdkörper. Nur Toilettenpapier ins WC!",
-      },
-      {
-        question: "Warum stinkt es aus dem Abfluss?",
-        answer:
-          "Meist liegt es an: 1) Verstopfung mit organischen Ablagerungen, 2) Ausgetrocknetem Siphon (bei selten genutzten Abflüssen), 3) Defekter Dichtung, 4) Belüftungsproblem. Ein Techniker kann die genaue Ursache schnell feststellen.",
-        shortAnswer:
-          "Verstopfung, trockener Siphon, defekte Dichtung oder Belüftungsproblem.",
-      },
-      {
-        question: "Warum kommt die Verstopfung immer wieder?",
-        answer:
-          "Wiederkehrende Verstopfungen deuten auf ein tieferliegendes Problem hin: Wurzeleinwuchs, Rohrversatz, Ablagerungen im Hauptkanal. Eine Kamera-Inspektion zeigt die Ursache und ermöglicht eine dauerhafte Lösung.",
-        shortAnswer:
-          "Tieferes Problem (Wurzeln, Rohrversatz, Hauptkanal). Kamera-Inspektion empfohlen.",
-      },
-      {
-        question: "Kann ich eine Verstopfung selbst beheben?",
-        answer:
-          "Bei leichten Verstopfungen können Sie es versuchen: Pümpel, heißes Wasser mit Spülmittel. Aber: Keine chemischen Reiniger (schädigen Rohre). Wenn es nicht funktioniert oder das Problem wiederkehrt – rufen Sie an.",
-        shortAnswer:
-          "Leichte Fälle: Pümpel versuchen. Keine Chemie! Bei Misserfolg: uns anrufen.",
-      },
-      {
-        question: "Was ist ein Rückstau?",
-        answer:
-          "Rückstau entsteht, wenn Abwasser nicht abfließen kann und zurückdrückt – z.B. aus Bodenabläufen im Keller. Das ist ein Notfall, da Wasserschäden drohen. Ursache ist meist eine Verstopfung im Hauptkanal.",
-        shortAnswer:
-          "Abwasser drückt zurück (Keller). Notfall! Meist Verstopfung im Hauptkanal.",
-      },
-    ],
-  },
+  { id: "kosten", title: "Kosten und Rechnung", icon: Euro, color: "emerald" },
+  { id: "ablauf", title: "Termin und Ablauf", icon: Clock, color: "primary" },
+  { id: "notfall", title: "Bei Rückstau", icon: AlertTriangle, color: "red" },
+  { id: "technik", title: "Kamera und Reinigung", icon: Camera, color: "blue" },
+  { id: "probleme", title: "Häufige Probleme", icon: Wrench, color: "amber" },
   {
     id: "b2b",
-    title: "Für Geschäftskunden",
+    title: "Für Hausverwaltungen",
     icon: Building2,
     color: "purple",
-    questions: [
-      {
-        question: "Bieten Sie Rahmenverträge für Hausverwaltungen an?",
-        answer:
-          "Ja. Mit einem Rahmenvertrag erhalten Sie 10% Rabatt auf alle Einsätze, Priorität bei Notfällen, einen persönlichen Ansprechpartner und monatliche Sammelrechnungen. Keine Mindestvertragsdauer.",
-        shortAnswer:
-          "Ja. 10% Rabatt, Priorität, persönlicher Ansprechpartner, Sammelrechnung.",
-      },
-      {
-        question: "Was kostet ein Wartungsvertrag?",
-        answer:
-          "Wartungsverträge starten ab 29€ pro Einheit und Monat. Enthalten sind regelmäßige Wartungstermine, Prioritäts-Notdienst und kleine Reparaturen. Wartung reduziert Notfälle um bis zu 80%.",
-        shortAnswer:
-          "Ab 29€/Einheit/Monat. Regelmäßige Wartung reduziert Notfälle um bis zu 80%.",
-      },
-      {
-        question: "Können Sie nachts in Gastronomiebetrieben arbeiten?",
-        answer:
-          "Ja, wir führen Einsätze außerhalb der Öffnungszeiten durch. Fettabscheider-Wartung, Kanalreinigung – diskret und ohne Betriebsunterbrechung.",
-        shortAnswer:
-          "Ja, außerhalb der Öffnungszeiten. Diskret, ohne Betriebsstörung.",
-      },
-      {
-        question: "Erstellen Sie Dokumentation für WEG-Versammlungen?",
-        answer:
-          "Ja. Wir liefern detaillierte Berichte mit Fotos, Videoaufnahmen und Handlungsempfehlungen – ideal für Eigentümerversammlungen oder Versicherungsansprüche.",
-        shortAnswer:
-          "Ja. Fotos, Video, Bericht für WEG-Versammlungen und Versicherung.",
-      },
-    ],
   },
-  {
-    id: "service",
-    title: "Service & Garantie",
-    icon: Shield,
-    color: "emerald",
-    questions: [
-      {
-        question: "Geben Sie Garantie auf Ihre Arbeit?",
-        answer:
-          "Ja. Wenn das Problem innerhalb von 24 Stunden wiederkehrt, kommen wir kostenlos zurück und beheben es. Bei Komplett-Reinigungen mit Kamerainspektion: 30 Tage Nachbetreuung.",
-        shortAnswer:
-          "24h-Garantie auf alle Arbeiten. Bei Komplett-Paket: 30 Tage Nachbetreuung.",
-      },
-      {
-        question: "Was passiert, wenn ich mit der Arbeit nicht zufrieden bin?",
-        answer:
-          "Sagen Sie es uns direkt vor Ort. Wir lösen Probleme am liebsten sofort. Sollte nach der Arbeit etwas nicht stimmen, rufen Sie an – wir finden eine Lösung.",
-        shortAnswer:
-          "Direkt vor Ort ansprechen. Bei späteren Problemen: Anruf genügt.",
-      },
-      {
-        question: "Hinterlassen Sie Schmutz?",
-        answer:
-          "Nein. Wir legen Schutzfolien aus und reinigen nach der Arbeit. Sie sollen keinen Unterschied sehen – außer dass der Abfluss wieder funktioniert.",
-        shortAnswer: "Nein. Schutzfolien + Reinigung danach. Keine Sauerei.",
-      },
-      {
-        question: "Sind Ihre Techniker ausgebildet?",
-        answer:
-          "Ja. Alle unsere Techniker sind ausgebildete Fachkräfte mit Erfahrung in der Rohr- und Kanalreinigung. Regelmäßige Schulungen halten sie auf dem neuesten Stand.",
-        shortAnswer: "Ja, ausgebildete Fachkräfte mit regelmäßigen Schulungen.",
-      },
-    ],
-  },
-  {
-    id: "region",
-    title: "Servicegebiet",
-    icon: MapPin,
-    color: "primary",
-    questions: [
-      {
-        question: "In welchen Städten sind Sie aktiv?",
-        answer:
-          "Unser Kerngebiet: Amberg, Kümmersbruck, Ammerthal. Wir fahren auch ins Umland: Sulzbach-Rosenberg, Hahnbach, Vilseck, Hirschau, Neumarkt in der Oberpfalz und weitere Orte in der Oberpfalz (ca. 60 km Radius um Amberg).",
-        shortAnswer:
-          "Kerngebiet: Amberg, Kümmersbruck, Ammerthal. Plus Umland im 60-km-Radius.",
-      },
-      {
-        question: "Wo ist Ihr Firmensitz?",
-        answer:
-          "Unser Firmensitz ist in der Ehemannstraße 9, 90478 Nürnberg-Glockenhof. Von dort aus bedienen wir auch Amberg und die Oberpfalz – ein echter Familienbetrieb, kein Call-Center, keine Franchise.",
-        shortAnswer:
-          "Ehemannstr. 9, 90478 Nürnberg-Glockenhof. Familienbetrieb, bedient auch die Amberg-Region.",
-      },
-      {
-        question: "Wie lange gibt es Rohrreinigung Kraft schon?",
-        answer:
-          "Gegründet 2014 in Nürnberg. Über 10 Jahre Handwerks-Erfahrung, mehr als 2.000 erfolgreiche Einsätze – jetzt auch für Amberg und die Oberpfalz.",
-        shortAnswer: "Seit 2014. Über 10 Jahre Erfahrung, 2.000+ Einsätze.",
-      },
-    ],
-  },
-];
+  { id: "service", title: "Nach dem Einsatz", icon: Shield, color: "primary" },
+  { id: "region", title: "Einsatzgebiet", icon: MapPin, color: "emerald" },
+].map((group) => ({
+  ...group,
+  questions: allFAQ.filter((item) => item.category === group.id),
+}));
 
 export default function FAQPage() {
   return (
@@ -380,8 +72,8 @@ export default function FAQPage() {
               </span>
             </h1>
             <p className="text-lg text-white/80 mb-8">
-              Ehrliche Antworten auf die Fragen, die sich unsere Kunden wirklich
-              stellen. Keine Verkaufsfloskeln.
+              Wie Sie für Amberg einen Termin vereinbaren, Kosten klären und
+              einen Besuch oder eine Rechnung überprüfen.
             </p>
 
             {/* Quick Links */}
@@ -456,10 +148,16 @@ export default function FAQPage() {
 
                   {/* Questions */}
                   <div className="space-y-4">
-                    {category.questions.map((faq, index) => (
+                    {category.questions.map((faq) => (
                       <details
-                        key={index}
-                        className="group bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden"
+                        key={faq.id}
+                        id={faq.id}
+                        open={
+                          faq.contactLink ||
+                          faq.id === "kamera-vor-auftrag" ||
+                          undefined
+                        }
+                        className="group scroll-mt-24 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden"
                       >
                         <summary className="flex items-center justify-between p-5 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors list-none">
                           <h3 className="font-semibold text-gray-900 dark:text-white pr-4">
@@ -469,14 +167,16 @@ export default function FAQPage() {
                         </summary>
                         <div className="px-5 pb-5 pt-2">
                           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                            {faq.answer}
+                            {faq.fullAnswer}
                           </p>
-                          {/* Short answer for AEO */}
-                          <div className="mt-3 p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border border-emerald-100 dark:border-emerald-900/30">
-                            <p className="text-sm text-emerald-700 dark:text-emerald-400">
-                              <strong>Kurz:</strong> {faq.shortAnswer}
-                            </p>
-                          </div>
+                          {faq.contactLink && (
+                            <Link
+                              href="/kontakt"
+                              className="mt-3 inline-block font-semibold text-primary underline"
+                            >
+                              Offizielle Kontaktdaten für Amberg
+                            </Link>
+                          )}
                         </div>
                       </details>
                     ))}
@@ -497,8 +197,8 @@ export default function FAQPage() {
               Ihre Frage nicht dabei?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-8">
-              Rufen Sie uns an. Wir beantworten Ihre Fragen gerne persönlich –
-              kostenlos und unverbindlich.
+              Nennen Sie uns die Einsatzadresse und Ihr Anliegen, damit wir Ihre
+              Frage zuordnen können.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -512,9 +212,7 @@ export default function FAQPage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-14 px-8">
-                <Link href="/kontakt">
-                  Nachricht schreiben
-                </Link>
+                <Link href="/kontakt">Nachricht schreiben</Link>
               </Button>
             </div>
           </div>
@@ -534,7 +232,7 @@ export default function FAQPage() {
                 name: faq.question,
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: faq.shortAnswer,
+                  text: faq.fullAnswer,
                 },
               })),
             ),

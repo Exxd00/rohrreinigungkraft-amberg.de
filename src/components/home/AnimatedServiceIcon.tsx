@@ -198,7 +198,7 @@ export default function AnimatedServiceIcon({
           textAnchor="middle"
           className="fill-white font-bold text-[8px]"
         >
-          24/7
+          SOS
         </text>
       </svg>
     ),
