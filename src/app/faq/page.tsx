@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   Phone,
   HelpCircle,
-  Euro,
+  ClipboardCheck,
   Clock,
   Shield,
   AlertTriangle,
@@ -19,7 +19,7 @@ import { allFAQ } from "@/data/faq-database";
 
 const title = "Häufige Fragen zur Rohrreinigung in Amberg";
 const description =
-  "Antworten zu Amberger Startpreisen, Anfahrt, Kamerainspektion und Notdienst. So prüfen Sie einen Termin oder eine Rechnung über die offizielle Rufnummer.";
+  "Antworten zu Terminen, Kamerainspektion und Notdienst in Amberg. So prüfen Sie einen Termin oder eine Rechnung über die offizielle Rufnummer.";
 
 export const metadata: Metadata = {
   title,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 const faqCategories = [
-  { id: "kosten", title: "Kosten und Rechnung", icon: Euro, color: "emerald" },
+  { id: "nachweise", title: "Rechnung prüfen", icon: ClipboardCheck, color: "emerald" },
   { id: "ablauf", title: "Termin und Ablauf", icon: Clock, color: "primary" },
   { id: "notfall", title: "Bei Rückstau", icon: AlertTriangle, color: "red" },
   { id: "technik", title: "Kamera und Reinigung", icon: Camera, color: "blue" },
@@ -72,8 +72,7 @@ export default function FAQPage() {
               </span>
             </h1>
             <p className="text-lg text-white/80 mb-8">
-              Wie Sie für Amberg einen Termin vereinbaren, Kosten klären und
-              einen Besuch oder eine Rechnung überprüfen.
+              Wie Sie für Amberg einen Termin vereinbaren und einen Besuch oder eine Rechnung überprüfen.
             </p>
 
             {/* Quick Links */}

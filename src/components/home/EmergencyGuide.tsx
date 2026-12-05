@@ -103,8 +103,7 @@ const guideSteps: GuideStep[] = [
     iconBg: "bg-sky-500",
     description: "Was Sie bei unserem Einsatz erwarten können",
     dos: [
-      "Vor Beginn der Untersuchung klären, was geprüft wird und was das kostet",
-      "Die erforderlichen Arbeiten werden verständlich erklärt und nachvollziehbar abgerechnet",
+      "Vor Beginn der Untersuchung klären, was geprüft wird",
       "Erst nach Ihrer Zustimmung beginnen wir mit der Arbeit",
       "Wir schützen Ihre Böden mit Abdeckungen",
       "Nach der Arbeit reinigen wir den Arbeitsbereich",
@@ -112,7 +111,6 @@ const guideSteps: GuideStep[] = [
     donts: [
       "Kein Arbeitsbeginn ohne Ihre ausdrückliche Zustimmung",
       "Keine zusätzlichen Arbeiten ohne vorherige Rücksprache beauftragen",
-      "Keine unklare Rechnung unter Zeitdruck bezahlen",
     ],
     tip: "Datum, Arbeitsumfang und Rechnungsnummer mit Ihren Unterlagen vergleichen. Bei Abweichungen die Amberger Servicenummer wählen.",
   },

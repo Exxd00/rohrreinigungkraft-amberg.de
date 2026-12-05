@@ -1,6 +1,3 @@
-import { diagnosisPackagePriceFrom } from "./packages.ts";
-import { formatServicePrice } from "./service-pricing.ts";
-
 interface ServiceGuide {
   title: string;
   body: string;
@@ -15,10 +12,6 @@ const guides: Record<string, ServiceGuide> = {
     preparation:
       "Halten Sie den Bereich um das WC frei. Teilen Sie uns mit, ob ein Gegenstand hineingefallen ist oder ob Reinigungsmittel im Becken stehen.",
     faq: [
-      {
-        question: "Was kostet die Hilfe bei einer verstopften Toilette?",
-        answer: `Für das Entstopfen einer Toilette gilt ${formatServicePrice("toilette-verstopft")}. Den Umfang, die Anfahrt und gegebenenfalls anfallende Zuschläge besprechen wir vor der Beauftragung.`,
-      },
       {
         question: "Ist die Toilette nach der Reinigung wieder nutzbar?",
         answer:
@@ -37,10 +30,6 @@ const guides: Record<string, ServiceGuide> = {
         answer:
           "Mit der Adresse und der aktuellen Einsatzlage können wir Ihnen am Telefon sagen, ob ein Einsatz möglich ist und mit welcher Ankunftszeit Sie rechnen können.",
       },
-      {
-        question: "Was kostet ein Notdiensteinsatz?",
-        answer: `Für den Notdienst gilt ${formatServicePrice("rohrreinigung-notdienst")}. Die Kosten für die konkrete Leistung, Anfahrt und mögliche Zuschläge erfahren Sie vor der Beauftragung.`,
-      },
     ],
   },
   kanalreinigung: {
@@ -52,7 +41,7 @@ const guides: Record<string, ServiceGuide> = {
       {
         question: "Wird bei der Kanalreinigung immer eine Kamera eingesetzt?",
         answer:
-          "Ob eine Kamera sinnvoll ist, hängt vom Befund ab. Etwa bei wiederkehrenden Blockaden kann sie einen Versatz oder Wurzeln sichtbar machen. Zweck, Umfang und Preis erklären wir, bevor Sie die zusätzliche Untersuchung beauftragen.",
+          "Ob eine Kamera sinnvoll ist, hängt vom Befund ab. Etwa bei wiederkehrenden Blockaden kann sie einen Versatz oder Wurzeln sichtbar machen. Zweck und Umfang erklären wir, bevor Sie die zusätzliche Untersuchung beauftragen.",
       },
       {
         question: "Welches Reinigungsverfahren passt zu meiner Leitung?",
@@ -63,18 +52,18 @@ const guides: Record<string, ServiceGuide> = {
   },
   "kamera-inspektion": {
     title: "Welche Frage soll die Kamera klären?",
-    body: "Wenn eine Leitung trotz Reinigung erneut verstopft, können Aufnahmen zeigen, ob etwa Wurzeln, ein Rohrversatz oder eine sichtbare Schadstelle den Durchfluss behindern. Vor dem Auftrag erklären wir, welchen Abschnitt wir untersuchen wollen, welche Bilder möglich sind und was die Befahrung kosten soll.",
+    body: "Wenn eine Leitung trotz Reinigung erneut verstopft, können Aufnahmen zeigen, ob etwa Wurzeln, ein Rohrversatz oder eine sichtbare Schadstelle den Durchfluss behindern. Vor dem Auftrag erklären wir, welchen Abschnitt wir untersuchen wollen und welche Bilder möglich sind.",
     preparation:
       "Nennen Sie uns bekannte Revisionsöffnungen und frühere Störungen. Wenn Sie Bilder oder einen schriftlichen Bericht benötigen, vereinbaren Sie die Dokumentation ausdrücklich. Eine Reparatur beauftragen Sie gesondert.",
     faq: [
       {
-        question: "Was kostet die Kamera-Inspektion?",
-        answer: `Die TV-Inspektion kostet ${formatServicePrice("kamera-inspektion")}. Das Diagnosepaket mit schriftlichem Befundbericht kostet ab ${diagnosisPackagePriceFrom} € inkl. MwSt. Sie entscheiden nach der Erläuterung über die Beauftragung.`,
+        question: "Wie wird der Befund dokumentiert?",
+        answer: "Die Aufnahmen zeigen den Zustand des zugänglichen Abschnitts. Wenn Sie Bilder oder einen schriftlichen Befund für die Hausverwaltung brauchen, vereinbaren Sie dies vor der Befahrung.",
       },
       {
         question: "Kann die Kamera jede Schadstelle zeigen?",
         answer:
-          "Sicht und Reichweite hängen vom Zugang, von Bögen und vom Zustand der Leitung ab. Bei einer vollständig blockierten oder mit Wasser gefüllten Leitung kann eine Reinigung nötig sein. Deren Umfang und Preis besprechen wir mit Ihnen separat.",
+          "Sicht und Reichweite hängen vom Zugang, von Bögen und vom Zustand der Leitung ab. Bei einer vollständig blockierten oder mit Wasser gefüllten Leitung kann eine Reinigung nötig sein. Welche Arbeiten dafür nötig sind, besprechen wir mit Ihnen separat.",
       },
     ],
   },
@@ -87,7 +76,7 @@ const guides: Record<string, ServiceGuide> = {
       {
         question: "Muss der Ablauf freigelegt werden?",
         answer:
-          "Oft ist ein Zugang über den Ablauf oder Siphon möglich. Wenn zusätzliche Arbeiten nötig werden, erläutern wir den Grund und die Kosten vor Ihrer Freigabe.",
+          "Oft ist ein Zugang über den Ablauf oder Siphon möglich. Wenn zusätzliche Arbeiten nötig werden, erläutern wir Ihnen den Grund, bevor Sie die Arbeiten freigeben.",
       },
       {
         question: "Wie kann ich neuen Ablagerungen vorbeugen?",
@@ -105,12 +94,12 @@ const guides: Record<string, ServiceGuide> = {
       {
         question: "Wie lange dauert eine Rohrreinigung?",
         answer:
-          "Der Zeitbedarf hängt von der Lage der Blockade, vom Zugang und vom gewählten Verfahren ab. Vor Ort lässt sich der Aufwand genauer eingrenzen.",
+          "Der Zeitbedarf hängt von der Lage der Blockade, vom Zugang und vom gewählten Verfahren ab.",
       },
       {
         question: "Wie wird eine wiederkehrende Blockade abgeklärt?",
         answer:
-          "Nach der Reinigung kann eine Kamerabefahrung sinnvoll sein, wenn die Ursache weiter unklar ist. Wir erläutern Fragestellung und Kosten, bevor Sie eine solche Untersuchung freigeben.",
+          "Nach der Reinigung kann eine Kamerabefahrung sinnvoll sein, wenn die Ursache weiter unklar ist. Wir erläutern Fragestellung und Vorgehen, bevor Sie eine solche Untersuchung freigeben.",
       },
     ],
   },

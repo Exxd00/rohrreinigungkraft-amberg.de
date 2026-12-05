@@ -19,20 +19,20 @@ const services = [
     icon: Wrench,
     name: "Einzelauftrag",
     text: "Melden Sie, welche Abläufe betroffen sind, ob Wasser zurückstaut und wer vor Ort Zugang zu den Räumen hat.",
-    href: "/preise",
-    link: "Startpreise für einzelne Leistungen",
+    href: "/leistungen",
+    link: "Leistungen ansehen",
   },
   {
     icon: FileText,
     name: "Rahmenvertrag",
     text: "Für mehrere Liegenschaften können Sie Ansprechpartner, Auftragsfreigabe, Leistungsnachweise und Rechnungsanschrift mit uns vereinbaren.",
     href: "/kontakt?type=b2b",
-    link: "Konditionen anfragen",
+    link: "Betreuung abstimmen",
   },
   {
     icon: Calendar,
     name: "Wartungsvertrag",
-    text: `Ab ${company.pricing.services.wartungsvertrag.from} € inkl. MwSt. je Einheit und Monat. Welche Leitungen geprüft werden und in welchen Abständen, halten wir im Angebot fest.`,
+    text: "Wir vereinbaren mit der Verwaltung, welche Leitungen wir prüfen, in welchen Abständen wir kommen und wer vor Ort Zugang gewährt.",
     href: "/service/wartungsvertrag",
     link: "Wartung im Detail",
   },
@@ -52,7 +52,7 @@ export default function HausverwaltungPage() {
             und die Person, die den Auftrag freigibt.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild><Link href="/kontakt?type=b2b">Angebot anfragen</Link></Button>
+            <Button asChild><Link href="/kontakt?type=b2b">Einsatz anfragen</Link></Button>
             <a className="inline-flex items-center gap-2 underline" href={`tel:${company.contact.phone}`}>
               <Phone className="h-4 w-4" /> {company.contact.phoneDisplay}
             </a>
@@ -77,8 +77,8 @@ export default function HausverwaltungPage() {
           <h2 className="mb-4 text-2xl font-bold">Einen Einsatz abstimmen</h2>
           <p className="mb-4">
             Teilen Sie uns mit, wann der Technikraum zugänglich ist und ob Mieter oder Beschäftigte
-            informiert werden müssen. Vor der Beauftragung besprechen wir Termin, Leistungsumfang,
-            Anfahrtsbedingungen und die voraussichtlichen Kosten.
+            informiert werden müssen. Wir stimmen den Termin und die vorgesehenen Arbeiten
+            mit der zuständigen Person ab.
           </p>
           <p>
             Für Rückfragen zum Auftrag erreichen Sie die Amberger Servicenummer unter{" "}

@@ -2,9 +2,23 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import sitemap, { importantServices } from "../app/sitemap.ts";
 import { getAllServiceSlugs } from "../data/services.ts";
+import { getAllCitySlugs } from "../data/cities.ts";
 
 const SERVICE_URL_PREFIX =
   "https://rohrreinigungkraft-amberg.de/service/";
+
+test("sitemap lists exactly the current public pages", () => {
+  const expectedPaths = [
+    "/", "/arbeiten", "/datenschutz", "/faq", "/hausverwaltung",
+    "/impressum", "/kontakt", "/leistungen", "/staedte",
+    ...getAllCitySlugs().map((slug) => `/${slug}`),
+    ...getAllServiceSlugs().map((slug) => `/service/${slug}`),
+  ];
+  assert.deepEqual(
+    sitemap().map((entry) => new URL(entry.url).pathname).sort(),
+    expectedPaths.sort(),
+  );
+});
 
 test("sitemap contains every service route exactly once", () => {
   const expectedSlugs = [...getAllServiceSlugs()].sort();

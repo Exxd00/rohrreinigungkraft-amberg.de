@@ -277,7 +277,7 @@ export default function VideoShowcase() {
           {/* CTA */}
           <div className="text-center mt-12 md:mt-16">
             <p className="text-gray-300 mb-5">
-              Bei wiederholtem Rückstau kann eine Kamerabefahrung helfen, die Ursache zu finden. Zweck und Kosten besprechen wir vor der Beauftragung.
+              Bei wiederholtem Rückstau kann eine Kamerabefahrung helfen, die Ursache zu finden.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button

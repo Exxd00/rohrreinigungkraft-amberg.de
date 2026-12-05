@@ -99,7 +99,7 @@ export default function ThankYouPage() {
                       Termin vereinbaren
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Vor der Buchung besprechen wir Anfahrt und voraussichtliche Kosten.
+                      Wir stimmen die Ankunft und den Zugang zur Leitung mit Ihnen ab.
                     </p>
                   </div>
                 </div>

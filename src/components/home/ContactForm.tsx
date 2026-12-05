@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { company } from "@/data/company";
 import { getCompleteTrackingData, trackCTAClick } from "@/lib/tracking";
 import {
-  CheckCircle,
   Clock,
   Loader2,
   Phone,
@@ -312,7 +311,7 @@ export default function ContactForm() {
               </form>
             </div>
 
-            {/* Right Side - Contact Info & Pricing */}
+            {/* Contact information */}
             <div className="space-y-3 md:space-y-4">
               {/* Emergency Call Box */}
               <div className="bg-gradient-to-br from-primary to-accent rounded-lg md:rounded-2xl p-4 md:p-5 text-white">
@@ -343,57 +342,6 @@ export default function ContactForm() {
                   Einsatzgebiet Amberg und Umgebung
                 </p>
               </div>
-
-              {/* Pricing Hints */}
-              <div className="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl p-3 md:p-4 border border-gray-100 dark:border-gray-700">
-                <h4 className="font-bold text-gray-900 dark:text-white mb-2 md:mb-3 flex items-center gap-2 text-sm md:text-base">
-                  <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                  Kosten vor dem Auftrag
-                </h4>
-
-                {/* Trust Messages */}
-                <div className="space-y-2 mb-3">
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>
-                      Zweck und Kosten einer Diagnose vorab besprechen
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>Kein Arbeitsbeginn ohne Ihre Zustimmung</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>
-                      Faire Abrechnung nach tatsächlichem Aufwand
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
-                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                      Rohrreinigung
-                    </p>
-                    <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.rohrreinigung.from} €
-                    </p>
-                  </div>
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
-                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                      Toilette
-                    </p>
-                    <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.toiletteVerstopft.from} €
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-                Startpreise inkl. gesetzlicher MwSt. <Link href="/preise" className="underline">Alle Preise und Bedingungen</Link>
-              </p>
             </div>
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function StaedtePage() {
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300">
               Suchen Sie nach Ihrer Stadt oder Gemeinde im Raum Amberg.
-              Für Ihre Einsatzadresse klären wir Termin und Anfahrt am Telefon.
+              Für einen Termin nennen Sie uns am Telefon Ihre Einsatzadresse.
             </p>
           </div>
         </div>

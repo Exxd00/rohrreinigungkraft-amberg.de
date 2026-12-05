@@ -6,7 +6,6 @@ import {
   Phone,
   CheckCircle,
   MapPin,
-  Shield,
   Clock,
   ArrowRight,
   Zap,
@@ -53,24 +52,16 @@ export default function HeroSection() {
                 Hilfe bei verstopften Abflüssen, Toiletten und Kanälen in der Oberpfalz.
               </p>
               <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Wir beurteilen die Situation vor Ort, wählen die passende
-                Technik und rechnen nachvollziehbar nach dem tatsächlichen
-                Aufwand ab.
+                Wir beurteilen die Situation vor Ort und wählen die passende Technik.
               </p>
             </div>
 
             {/* TRUST GUARANTEES BAR */}
-            <div className="grid grid-cols-3 gap-2 md:flex md:justify-center md:gap-6 mb-7">
+            <div className="grid grid-cols-2 gap-2 md:flex md:justify-center md:gap-6 mb-7">
               <div className="liquid-glass flex flex-col md:flex-row items-center gap-1.5 md:gap-2 rounded-2xl px-2 py-3 text-slate-700 dark:text-slate-200">
                 <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
                 <span className="text-xs md:text-sm font-medium">
                   Fachgerechte Einschätzung
-                </span>
-              </div>
-              <div className="liquid-glass flex flex-col md:flex-row items-center gap-1.5 md:gap-2 rounded-2xl px-2 py-3 text-slate-700 dark:text-slate-200">
-                <Shield className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                <span className="text-xs md:text-sm font-medium">
-                  Faire Abrechnung
                 </span>
               </div>
               <div className="liquid-glass flex flex-col md:flex-row items-center gap-1.5 md:gap-2 rounded-2xl px-2 py-3 text-slate-700 dark:text-slate-200">

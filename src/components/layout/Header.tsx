@@ -22,7 +22,6 @@ const navigation = [
       { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
     ],
   },
-  { name: "Preise", href: "/preise" },
   { name: "Für Gewerbe", href: "/hausverwaltung" },
   { name: "FAQ", href: "/faq" },
   { name: "Kontakt", href: "/kontakt" },

@@ -26,7 +26,6 @@ const footerLinks = {
     { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
   ],
   info: [
-    { name: "Preise", href: "/preise" },
     { name: "Häufige Fragen", href: "/faq" },
     { name: "Für Gewerbe", href: "/hausverwaltung" },
     { name: "Unsere Arbeiten", href: "/arbeiten" },
@@ -78,8 +77,8 @@ export default function Footer() {
                 </h3>
                 <p className="mt-3 leading-7 text-gray-300">
                   Nennen Sie uns Ihren Ort und die betroffenen Abflüsse. Am
-                  Telefon besprechen wir den möglichen Termin und die
-                  Anfahrtsbedingungen, bevor Sie einen Einsatz buchen.
+                  Telefon klären wir, wann ein Einsatz möglich ist und wie
+                  wir die betroffene Leitung erreichen.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2 text-sm">
                   {company.priorityCities.map((city) => (

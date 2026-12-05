@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, Shield, Clock, CheckCircle } from "lucide-react";
+import { Phone, MessageCircle, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
@@ -43,12 +43,6 @@ export default function CTASection() {
 
             {/* Guarantees */}
             <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-8">
-              <div className="flex items-center gap-2 text-white/90">
-                <Shield className="w-5 h-5 text-emerald-400" />
-                <span className="text-sm font-medium">
-                  Faire Abrechnung nach Aufwand
-                </span>
-              </div>
               <div className="flex items-center gap-2 text-white/90">
                 <Clock className="w-5 h-5 text-primary" />
                 <span className="text-sm font-medium">
