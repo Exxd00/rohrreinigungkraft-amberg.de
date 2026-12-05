@@ -16,6 +16,8 @@ interface ServicePageProps {
   params: Promise<{ service: string }>;
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllServiceSlugs().map((service) => ({ service }));
 }
