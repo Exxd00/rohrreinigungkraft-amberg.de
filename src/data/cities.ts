@@ -29,7 +29,7 @@ const createCity = (
   population,
   description:
     description ||
-    `Professionelle Rohrreinigung und Kanalreinigung in ${name}. Termin und Anfahrt nach Absprache.`,
+    `Professionelle Rohrreinigung und Kanalreinigung in ${name}. Termine nach Absprache.`,
 });
 
 export const cities: City[] = [

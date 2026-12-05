@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Phone, ArrowRight, Zap, Wrench } from "lucide-react";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
-import { formatServicePrice } from "@/data/service-pricing";
 import type { CityArrivalNote } from "@/data/cityContent";
 
 interface City {
@@ -80,9 +79,8 @@ export default function CityPageContent({
 
             {/* Subheadline */}
             <p className="text-lg md:text-xl text-white/90 mb-6 font-medium">
-              {formatServicePrice("rohrreinigung")}. Nennen Sie uns die
-              Einsatzadresse, damit wir Anfahrt und Termin mit Ihnen abstimmen
-              können.
+              Nennen Sie uns die
+              Einsatzadresse und den betroffenen Ablauf, wenn Sie einen Termin vereinbaren.
             </p>
 
             {/* MAIN CTA - Phone */}
@@ -177,10 +175,7 @@ export default function CityPageContent({
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
                     {service.shortDescription}
                   </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-primary font-bold text-lg">
-                      {formatServicePrice(service.slug)}
-                    </span>
+                  <div className="flex justify-end">
                     <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </div>
                 </Link>
@@ -201,10 +196,7 @@ export default function CityPageContent({
               "Teilen Sie uns Straße, Hausnummer und den betroffenen Ablauf mit. Sagen Sie bitte auch, ob Abwasser zurückstaut und wer den Zugang zum Gebäude öffnen kann."}
           </p>
           <p className="text-gray-700 dark:text-gray-300">
-            Vor der Beauftragung klären wir mit Ihnen, welche Kosten für die
-            Anfahrt und die vorgesehenen Arbeiten anfallen. Bei einem
-            unerwarteten Besuch können Sie den Termin über die Amberger
-            Servicenummer prüfen.
+            Bei einem unerwarteten Besuch können Sie den Termin über die Amberger Servicenummer prüfen.
           </p>
           <Link
             href="/faq#termin-pruefen"

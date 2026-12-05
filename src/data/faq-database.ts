@@ -1,9 +1,7 @@
 import { company } from "./company.ts";
-import { diagnosisPackagePriceFrom } from "./packages.ts";
-import { formatServicePrice } from "./service-pricing.ts";
 
 type Category =
-  | "kosten"
+  | "nachweise"
   | "ablauf"
   | "notfall"
   | "technik"
@@ -24,37 +22,18 @@ const phone = company.contact.phoneDisplay;
 
 export const allFAQ: FAQItem[] = [
   {
-    id: "startpreise",
-    category: "kosten",
-    question: "Was kostet die Reinigung in Amberg?",
-    fullAnswer: `Für Amberg gelten diese Startpreise inklusive MwSt.: Abflussreinigung ab ${company.pricing.services.abflussreinigung.from} €, Rohrreinigung ab ${company.pricing.services.rohrreinigung.from} € und Kanalreinigung ab ${company.pricing.services.kanalreinigung.from} €. Welche Arbeit erforderlich ist, hängt unter anderem von der Lage der Blockade und vom Zugang zur Leitung ab.`,
-  },
-  {
-    id: "anfahrt",
-    category: "kosten",
-    question: "Wie erfahre ich, was die Anfahrt kostet?",
-    fullAnswer:
-      "Nennen Sie beim Anruf die Einsatzadresse. Wir klären die Anfahrtskosten und etwaige Zuschläge mit Ihnen, bevor Sie die Anfahrt beauftragen.",
-  },
-  {
-    id: "zuschlaege",
-    category: "kosten",
-    question: "Welcher Preis gilt beim Notdienst?",
-    fullAnswer: `Den Notdienst in der Region Amberg können Sie ${formatServicePrice("rohrreinigung-notdienst")} anfragen. Welche Kosten für den angefragten Zeitpunkt und die erforderlichen Arbeiten anfallen, besprechen wir vor der Beauftragung.`,
-  },
-  {
     id: "zusatzarbeit",
-    category: "kosten",
+    category: "ablauf",
     question: "Was passiert, wenn weitere Arbeiten nötig werden?",
     fullAnswer:
-      "Wenn sich bei der Reinigung weiterer Aufwand zeigt, lassen Sie sich den Befund, den nächsten Arbeitsschritt und dessen Preis erläutern. Sie entscheiden dann, ob Sie die zusätzlichen Arbeiten freigeben.",
+      "Lassen Sie sich den Befund und den nächsten Arbeitsschritt erläutern. Sie entscheiden, ob die Arbeiten fortgesetzt werden.",
   },
   {
     id: "rechnung-pruefen",
-    category: "kosten",
+    category: "nachweise",
     contactLink: true,
     question: "Wie prüfe ich eine unerwartete Rechnung?",
-    fullAnswer: `Lassen Sie die Zahlung offen, bis der Vorgang geklärt ist. Wählen Sie selbst die auf unserer Amberger Kontaktseite veröffentlichte Nummer ${phone}. Halten Sie Rechnungsnummer, Einsatzdatum, Einsatzadresse und Betrag bereit. So können wir abgleichen, ob uns der Auftrag vorliegt und die Zahlungsangaben stimmen.`,
+    fullAnswer: `Wenn Sie die Rechnung keinem Einsatz zuordnen können, wählen Sie selbst die auf unserer Amberger Kontaktseite veröffentlichte Nummer ${phone}. Halten Sie Rechnungsnummer, Einsatzdatum und Einsatzadresse bereit. Damit können wir prüfen, ob der Einsatz bei uns erfasst wurde und die Rechnung von uns stammt.`,
   },
   {
     id: "termin-pruefen",
@@ -90,13 +69,13 @@ export const allFAQ: FAQItem[] = [
     category: "notfall",
     question: "Welche Informationen braucht der Notdienst?",
     fullAnswer:
-      "Nennen Sie Ort, Straße und eine Rückrufnummer. Beschreiben Sie, ob der Wasserstand steigt, welche Abläufe betroffen sind und wie der Zugang zum Gebäude möglich ist. Die Einsatzmöglichkeit und Anfahrt klären wir mit Ihnen am Telefon.",
+      "Nennen Sie Ort, Straße und eine Rückrufnummer. Beschreiben Sie, ob der Wasserstand steigt, welche Abläufe betroffen sind und wie der Zugang zum Gebäude möglich ist. Am Telefon erfahren Sie, ob wir den Einsatz übernehmen können.",
   },
   {
     id: "kamera-vor-auftrag",
     category: "technik",
-    question: "Wann hilft eine Kamera und was kostet die Untersuchung?",
-    fullAnswer: `Kehrt eine Verstopfung an derselben Stelle wieder, kann eine Kamera etwa einen Rohrversatz oder eingewachsene Wurzeln sichtbar machen. Die TV-Inspektion kostet ${formatServicePrice("kamera-inspektion")}. Das Diagnosepaket mit schriftlichem Befundbericht kostet ab ${diagnosisPackagePriceFrom} € inkl. MwSt. Vor Ihrer Entscheidung erklären wir die konkrete Fragestellung, den Untersuchungsumfang und den Preis. Sie geben die Untersuchung gesondert frei.`,
+    question: "Wann hilft eine Kamera bei der Ursachenklärung?",
+    fullAnswer: `Kehrt eine Verstopfung an derselben Stelle wieder, kann eine Kamera etwa einen Rohrversatz oder eingewachsene Wurzeln sichtbar machen. Vor Ihrer Entscheidung erklären wir die konkrete Fragestellung und den geplanten Untersuchungsumfang. Sie geben die Untersuchung gesondert frei.`,
   },
   {
     id: "spirale-hochdruck",
@@ -122,8 +101,8 @@ export const allFAQ: FAQItem[] = [
   {
     id: "wartung",
     category: "b2b",
-    question: "Wie wird ein Wartungsvertrag für mehrere Einheiten berechnet?",
-    fullAnswer: `Für Wartungsverträge gilt ${formatServicePrice("wartungsvertrag")}. Teilen Sie uns die Zahl der Einheiten und die betroffenen Leitungen mit. Im Angebot werden die vorgesehenen Arbeiten und die vereinbarten Intervalle festgehalten.`,
+    question: "Wie planen wir die Wartung mehrerer Wohneinheiten?",
+    fullAnswer: `Nennen Sie die betroffenen Leitungen und klären Sie, wer den Zugang zu den einzelnen Wohnungen ermöglichen kann. Gemeinsam legen wir die vorgesehenen Arbeiten und die passenden Intervalle fest.`,
   },
   {
     id: "verwaltung",
@@ -131,7 +110,7 @@ export const allFAQ: FAQItem[] = [
     question:
       "Welche Informationen braucht die Hausverwaltung für den Auftrag?",
     fullAnswer:
-      "Hilfreich sind die Objektadresse, die betroffenen Wohnungen, der Kontakt für den Zugang und die Rechnungsanschrift. Wenn Sie einen Bericht für die Eigentümer benötigen, vereinbaren Sie den Umfang bei der Auftragserteilung.",
+      "Hilfreich sind die Objektadresse, die betroffenen Wohnungen, der Kontakt für den Zugang und der zuständige Ansprechpartner für den Auftrag. Wenn Sie einen Bericht für die Eigentümer benötigen, vereinbaren Sie den Umfang bei der Auftragserteilung.",
   },
   {
     id: "rueckfrage",

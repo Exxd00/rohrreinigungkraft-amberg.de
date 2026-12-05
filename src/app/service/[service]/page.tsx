@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { getNearbyCities } from "@/data/cities";
 import { company } from "@/data/company";
 import { getServiceGuide } from "@/data/serviceContent";
-import { formatServicePrice, getServicePrice } from "@/data/service-pricing";
 import {
   getAllServiceSlugs,
   getServiceBySlug,
@@ -29,7 +28,7 @@ export async function generateMetadata({
   if (!service) return { title: "Leistung nicht gefunden" };
   const path = `/service/${slug}`;
   const title = `${service.name} in Amberg und Umgebung`;
-  const description = `${service.shortDescription}. ${formatServicePrice(slug)}. Termin und Anfahrt in der Region Amberg unter ${company.contact.phoneDisplay} klären.`;
+  const description = `${service.shortDescription}. Für einen Termin in der Region Amberg erreichen Sie uns unter ${company.contact.phoneDisplay}.`;
   return {
     title,
     description,
@@ -47,8 +46,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const related = getServicesByCategory(service.category)
     .filter((other) => other.slug !== slug)
     .slice(0, 4);
-  const price = getServicePrice(slug);
-  const priceText = formatServicePrice(slug);
   const url = `${company.seo.domain}/service/${slug}`;
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -60,26 +57,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
     provider: { "@id": `${company.seo.domain}/#organization` },
     areaServed: { "@type": "Place", name: "Amberg und Umgebung" },
     serviceType: service.name,
-    ...(price === undefined
-      ? {}
-      : {
-          offers: {
-            "@type": "Offer",
-            description: priceText,
-            priceSpecification: {
-              "@type":
-                slug === "wartungsvertrag"
-                  ? "UnitPriceSpecification"
-                  : "PriceSpecification",
-              minPrice: price,
-              priceCurrency: "EUR",
-              valueAddedTaxIncluded: true,
-              ...(slug === "wartungsvertrag"
-                ? { unitText: "je Einheit und Monat" }
-                : {}),
-            },
-          },
-        }),
   };
   const faqSchema = guide && {
     "@context": "https://schema.org",
@@ -123,11 +100,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </h1>
           <p className="mb-5 text-lg text-white/90">
             {service.shortDescription}
-          </p>
-          <p className="mb-2 text-2xl font-bold">{priceText}</p>
-          <p className="mb-7 text-white/80">
-            Umfang, Anfahrt und mögliche Zuschläge besprechen wir vor der
-            Beauftragung.
           </p>
           <div className="mx-auto flex max-w-md flex-col justify-center gap-3 sm:flex-row">
             <Button
@@ -188,7 +160,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               href="/faq#kamera-vor-auftrag"
               className="mt-4 inline-block font-semibold text-primary underline"
             >
-              Wann eine Kamera hilft und wie Sie die Kosten klären
+              Wann eine Kamera hilft und was sie zeigen kann
             </Link>
           )}
         </div>
@@ -245,9 +217,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     className="rounded-xl border p-4"
                   >
                     <span className="block font-semibold">{other.name}</span>
-                    <span className="text-sm text-primary">
-                      {formatServicePrice(other.slug)}
-                    </span>
                   </Link>
                 ))}
               </div>

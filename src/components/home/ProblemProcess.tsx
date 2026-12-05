@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   CheckCircle,
-  Shield,
   Camera,
   AlertTriangle,
   Droplets,
@@ -130,15 +129,14 @@ export default function ProblemProcess() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="mobile-section-title text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-                So wissen Sie <span className="text-primary">VORHER</span>, was
-                es kostet
+                Wie läuft ein Einsatz ab?
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
                 Welche Arbeit nötig ist, hängt von der Ursache und dem Zugang zur Leitung ab.
               </p>
             </div>
 
-            <div className="mobile-card-rail grid md:grid-cols-4 gap-4 md:gap-6">
+            <div className="mobile-card-rail grid md:grid-cols-3 gap-4 md:gap-6">
               {/* Step 1 */}
               <div className="liquid-glass relative rounded-2xl p-6">
                 <div className="absolute -top-3 -left-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
@@ -171,10 +169,7 @@ export default function ProblemProcess() {
                   Diagnose
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Bei wiederkehrenden Störungen kann eine Kamera Engstellen sichtbar machen. Zweck und Kosten besprechen wir vor der Untersuchung.
-                </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Transparent vor Arbeitsbeginn.
+                  Bei wiederkehrenden Störungen kann eine Kamera Engstellen sichtbar machen.
                 </p>
               </div>
 
@@ -184,36 +179,13 @@ export default function ProblemProcess() {
                   3
                 </div>
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">
-                  Faire Abrechnung
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Nach der Diagnose vor Ort erklären wir den nötigen Umfang und
-                  den Preis, bevor wir anfangen.
-                </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Sie entscheiden vor Arbeitsbeginn.
-                </p>
-              </div>
-
-              {/* Step 4 */}
-              <div className="liquid-glass relative rounded-2xl p-6">
-                <div className="absolute -top-3 -left-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
-                  4
-                </div>
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
                   <CheckCircle className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">
                   Entscheidung
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Sie entscheiden, welche Arbeiten Sie beauftragen. Auch die Bedingungen für die Anfahrt klären wir mit Ihnen.
-                </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Sie haben die Kontrolle.
+                  Sie entscheiden, welche Arbeiten Sie beauftragen.
                 </p>
               </div>
             </div>

@@ -4,12 +4,13 @@ import { cities, getCityBySlug, getAllCitySlugs } from "@/data/cities";
 import { getMainServices } from "@/data/services";
 import { company } from "@/data/company";
 import { getCityArrivalNote } from "@/data/cityContent";
-import { formatServicePrice } from "@/data/service-pricing";
 import CityPageContent from "@/components/city/CityPageContent";
 
 interface CityPageProps {
   params: Promise<{ city: string }>;
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return getAllCitySlugs().map((slug) => ({
@@ -29,8 +30,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `Rohrreinigung in ${city.name} – Preise und Termin`;
-  const description = `Rohrreinigung in ${city.name} ${formatServicePrice("rohrreinigung")}. Einsatz und Anfahrt über die Nummer für Amberg klären: ${company.contact.phoneDisplay}.`;
+  const title = `Rohrreinigung in ${city.name} – Ablauf und Kontakt`;
+  const description = `Rohrreinigung in ${city.name}. Den Termin für Ihre Adresse vereinbaren Sie unter ${company.contact.phoneDisplay}.`;
   return {
     title,
     description,
@@ -66,16 +67,6 @@ export default async function CityPage({ params }: CityPageProps) {
       containedInPlace: { "@type": "AdministrativeArea", name: city.region },
     },
     serviceType: "Rohrreinigung",
-    offers: {
-      "@type": "Offer",
-      description: formatServicePrice("rohrreinigung"),
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        minPrice: company.pricing.services.rohrreinigung.from,
-        priceCurrency: "EUR",
-        valueAddedTaxIncluded: true,
-      },
-    },
   };
   const arrivalNote = getCityArrivalNote(citySlug);
 

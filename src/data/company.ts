@@ -26,59 +26,10 @@ export const company = {
     regular: "Notdienst anfragen",
     emergencyText: "Verfügbarkeit und Ankunft am Telefon klären",
   },
-  pricing: {
-    services: {
-      rohrreinigung: {
-        from: 89,
-        label: "Rohrreinigung",
-        description: "Reinigung verstopfter Rohrleitungen",
-      },
-      kanalreinigung: {
-        from: 149,
-        label: "Kanalreinigung",
-        description: "Reinigung von Kanalleitungen mit Hochdruck",
-      },
-      toiletteVerstopft: {
-        from: 79,
-        label: "Toilette verstopft",
-        description: "Verstopfungen am WC",
-      },
-      abflussreinigung: {
-        from: 69,
-        label: "Abflussreinigung",
-        description: "Küche, Bad und Dusche",
-      },
-      notdienst: {
-        from: 99,
-        label: "Rohrreinigungsnotdienst",
-        description: "Dringende Einsätze nach Verfügbarkeit",
-      },
-      kameraInspektion: {
-        from: 129,
-        label: "Kamera-Inspektion",
-        description: "Sichtprüfung zugänglicher Leitungen",
-      },
-      dichtheitspruefung: {
-        from: 179,
-        label: "Dichtheitsprüfung",
-        description: "Prüfumfang nach Absprache",
-      },
-      rohrsanierung: {
-        from: 299,
-        label: "Rohrsanierung",
-        description: "Sanierung nach Befund",
-      },
-      wartungsvertrag: {
-        from: 29,
-        label: "Wartungsvertrag",
-        description: "Pro Einheit und Monat",
-      },
-    },
-  },
   seo: {
     defaultTitle: "Rohrreinigung Amberg und Umgebung | Rohrreinigung Kraft",
     defaultDescription:
-      "Rohr- und Kanalreinigung in Amberg, Kümmersbruck und Sulzbach-Rosenberg. Einsatzmöglichkeiten und Kosten klären Sie unter 0176 34674545.",
+      "Rohr- und Kanalreinigung in Amberg, Kümmersbruck und Sulzbach-Rosenberg. Einsatzmöglichkeiten klären Sie unter 0176 34674545.",
     keywords: [
       "Rohrreinigung Amberg",
       "Rohrreinigung Kümmersbruck",
@@ -248,16 +199,16 @@ export const howItWorks = [
   },
   {
     step: 2,
-    title: "Anfahrt",
+    title: "Termin abstimmen",
     description:
-      "Wir prüfen die Einsatzadresse und stimmen Ankunft und Anfahrtsbedingungen mit Ihnen ab.",
+      "Wir prüfen die Einsatzadresse und stimmen die Ankunftszeit mit Ihnen ab.",
     icon: "truck",
   },
   {
     step: 3,
     title: "Problemlösung",
     description:
-      "Wir erläutern die geeignete Methode und die Kosten. Sie entscheiden, welche Arbeiten wir ausführen.",
+      "Wir erläutern die geeignete Methode. Sie entscheiden, welche Arbeiten wir ausführen.",
     icon: "check",
   },
 ];

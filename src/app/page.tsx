@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import ProblemProcess from "@/components/home/ProblemProcess";
-import PricingPreview from "@/components/home/PricingPreview";
 import ContactForm from "@/components/home/ContactForm";
 import HowItWorks from "@/components/home/HowItWorks";
 import AboutUs from "@/components/home/AboutUs";
@@ -33,8 +32,6 @@ export default function Home() {
       <VideoShowcase />
 
       <ProblemProcess />
-
-      <PricingPreview />
 
       <ContactForm />
 
