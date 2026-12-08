@@ -240,9 +240,10 @@ export default function Footer() {
 
               {/* Legal Info */}
               <div className="mt-4 pt-4 border-t border-gray-800 space-y-2">
-                <p className="text-xs text-gray-500">
-                  Inhaber: {company.legal.inhaber}
-                </p>
+                <address className="text-xs not-italic text-gray-400">
+                  Geschäftsanschrift<br />
+                  {company.address.fullAddress}
+                </address>
                 <p className="text-xs text-gray-500">
                   <span className="text-gray-400">USt-IdNr.:</span>{" "}
                   {company.legal.ustIdNr}
