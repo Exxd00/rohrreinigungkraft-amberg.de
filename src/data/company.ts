@@ -10,13 +10,15 @@ export const company = {
   },
   // Geschäftsanschrift des Betreibers. Amberg ist das Einsatzgebiet dieser Website.
   address: {
-    street: "Ehemannstr. 9",
+    street: "Ehemannstraße 9",
     zip: "90478",
     city: "Nürnberg",
     district: "Glockenhof",
     region: "Bayern",
     country: "Deutschland",
-    fullAddress: "Ehemannstr. 9, 90478 Nürnberg-Glockenhof",
+    get fullAddress() {
+      return `${this.street}, ${this.zip} ${this.city}`;
+    },
   },
   legal: {
     inhaber: "Michael Kraft",
