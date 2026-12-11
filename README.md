@@ -49,7 +49,7 @@ bun run build
 
 ## Kontakt
 
-- **Telefon:** 0176 34674545
+- **Telefon:** 0911 89218682
 - **E-Mail:** Info@Rohrreinigung-kraft.de
 - **Firmensitz:** Nürnberg-Glockenhof (echte Adresse, siehe Impressum)
 - **Servicegebiet dieser Seite:** Amberg-Region, Oberpfalz

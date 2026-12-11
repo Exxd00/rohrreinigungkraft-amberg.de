@@ -302,7 +302,7 @@ export default function EmergencyGuide() {
           </div>
 
           <p className="mx-auto mt-6 max-w-3xl text-sm">
-            Sie möchten einen Besuch oder eine Forderung abgleichen? Wählen Sie selbst die Amberger Rufnummer {company.contact.phoneDisplay}.{" "}
+            Sie möchten einen Besuch oder eine Forderung abgleichen? Wählen Sie selbst die Servicenummer für Amberg {company.contact.phoneDisplay}.{" "}
             <Link href="/faq#termin-pruefen" className="underline">Termin prüfen</Link>{" · "}
             <Link href="/faq#rechnung-pruefen" className="underline">Rechnung prüfen</Link>
           </p>

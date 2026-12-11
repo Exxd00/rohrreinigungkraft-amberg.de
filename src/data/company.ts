@@ -1,11 +1,13 @@
+const phoneDisplay = "0911 89218682";
+
 export const company = {
   name: "Rohrreinigung Kraft",
   mainCity: "Amberg",
   priorityCities: ["Amberg", "Kümmersbruck", "Sulzbach-Rosenberg"],
   region: "Oberpfalz",
   contact: {
-    phone: "+4917634674545",
-    phoneDisplay: "0176 34674545",
+    phone: "+4991189218682",
+    phoneDisplay,
     email: "Info@Rohrreinigung-kraft.de",
   },
   // Geschäftsanschrift des Betreibers. Amberg ist das Einsatzgebiet dieser Website.
@@ -31,7 +33,7 @@ export const company = {
   seo: {
     defaultTitle: "Rohrreinigung Amberg und Umgebung | Rohrreinigung Kraft",
     defaultDescription:
-      "Rohr- und Kanalreinigung in Amberg, Kümmersbruck und Sulzbach-Rosenberg. Einsatzmöglichkeiten klären Sie unter 0176 34674545.",
+      `Rohr- und Kanalreinigung in Amberg, Kümmersbruck und Sulzbach-Rosenberg. Einsatzmöglichkeiten klären Sie unter ${phoneDisplay}.`,
     keywords: [
       "Rohrreinigung Amberg",
       "Rohrreinigung Kümmersbruck",
